@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRK Auto Mobile Detailing | We come to you · San Diego</title>
+<meta name="description" content="Mobile car detailing in Rancho Bernardo, Poway and North County San Diego. Interior, exterior, pet hair, odor removal and headlight restoration. 5.0 stars on Google. Call (619) 253-7664.">
+<!-- PREVIEW: hidden from search engines until the owner approves it -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090d; --bg2:#0d1117; --card:#111720; --line:#1e2733;
+  --ink:#eef2f7; --muted:#8b97a8; --accent:#4fd1ff; --accent2:#8b7bff; --good:#3ee08f;
+  --r:20px; --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* preview ribbon */
+.ribbon{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#05060a;font-size:.8rem;font-weight:600;text-align:center;padding:7px 12px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,9,13,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#05060a;font-weight:800;font-size:.9rem;letter-spacing:.02em}
+.logo span{color:var(--muted);font-weight:500}
+.links{display:flex;gap:28px;align-items:center;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.97rem;transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--accent);color:#04121a;box-shadow:0 10px 30px -10px rgba(79,209,255,.6)}
+.btn-main:hover{box-shadow:0 16px 40px -10px rgba(79,209,255,.8)}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--accent)}
+.links .btn{padding:10px 20px;color:#04121a}
+.links .btn:hover{color:#04121a}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;padding:80px 0 90px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(79,209,255,.16),transparent);pointer-events:none}
+.hero:after{content:"";position:absolute;left:-200px;bottom:-300px;width:600px;height:600px;background:radial-gradient(closest-side,rgba(139,123,255,.12),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.02)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--good);box-shadow:0 0 0 4px rgba(62,224,143,.18)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5vw,4.3rem);line-height:1;letter-spacing:-.03em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.12rem;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 26px}
+.proof{display:flex;align-items:center;gap:12px;font-size:.93rem;color:var(--muted)}
+.stars{color:#ffd166;letter-spacing:2px}
+.proof b{color:var(--ink)}
+
+/* before / after */
+.ba{position:relative;border-radius:28px;background:linear-gradient(180deg,#121a26,#0a0e14);border:1px solid var(--line);aspect-ratio:16/11;overflow:hidden;user-select:none;touch-action:pan-y}
+.ba .floor{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#0c1118,#06080c)}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--ink);transform:translateX(-1px);pointer-events:none}
+.ba .handle:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--ink);color:#05060a;display:grid;place-items:center;font-size:1.1rem;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba .tag{position:absolute;top:18px;padding:6px 12px;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.ba .t1{left:18px;background:rgba(120,90,50,.35);color:#e9cf9e}
+.ba .t2{right:18px;background:rgba(79,209,255,.18);color:var(--accent)}
+.ba .hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--muted);pointer-events:none;white-space:nowrap}
+.shine{animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-260px)}60%,100%{transform:translateX(700px)}}
+
+/* marquee */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0}
+.track{display:flex;gap:44px;width:max-content;animation:scroll 34s linear infinite;font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--muted);white-space:nowrap}
+.track i{font-style:normal;color:var(--accent)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:110px 0}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.025em}
+.sub{color:var(--muted);font-size:1.05rem;max-width:560px;margin-top:16px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+
+/* vehicle toggle */
+.toggle{display:inline-flex;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
+.toggle button{border:0;background:none;color:var(--muted);font:600 .92rem var(--body);padding:10px 20px;border-radius:999px;cursor:pointer;transition:.2s}
+.toggle button.on{background:var(--ink);color:#05060a}
+
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pack{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.pack:hover{border-color:#2d3a4b;transform:translateY(-4px)}
+.pack.best{background:linear-gradient(180deg,rgba(79,209,255,.09),var(--card) 45%);border-color:rgba(79,209,255,.45)}
+.pack .badge{position:absolute;top:-12px;left:30px;background:var(--accent);color:#04121a;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.pack h3{font-family:var(--display);font-size:1.45rem;font-weight:700}
+.pack .for{color:var(--muted);font-size:.92rem;margin:6px 0 22px}
+.price{font-family:var(--display);font-weight:800;font-size:3rem;letter-spacing:-.03em;line-height:1}
+.price small{font-size:.95rem;color:var(--muted);font-weight:500;letter-spacing:0;margin-right:4px}
+.pack ul{list-style:none;margin:26px 0 30px;display:grid;gap:11px;font-size:.95rem}
+.pack li{display:flex;gap:10px;color:#c5cedb}
+.pack li:before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(79,209,255,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234fd1ff' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.pack .btn{margin-top:auto;justify-content:center}
+.note{margin-top:22px;color:var(--muted);font-size:.88rem}
+
+/* add-ons */
+.addons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.addon{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:border-color .25s}
+.addon:hover{border-color:var(--accent)}
+.addon .ic{font-size:1.6rem;margin-bottom:12px}
+.addon h4{font-family:var(--display);font-size:1.08rem;font-weight:700}
+.addon p{color:var(--muted);font-size:.88rem;margin:4px 0 12px}
+.addon .p{font-weight:600;color:var(--accent);font-size:.92rem}
+
+/* steps */
+.how{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{padding:30px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg)}
+.step .n{font-family:var(--display);font-weight:800;font-size:3.4rem;line-height:1;background:linear-gradient(180deg,var(--accent),transparent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-family:var(--display);font-size:1.3rem;margin:14px 0 6px}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* rescue stories */
+.rescues{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rescue{border-radius:18px;padding:26px;background:linear-gradient(160deg,#151d29,#0d121a);border:1px solid var(--line);min-height:210px;display:flex;flex-direction:column}
+.rescue .e{font-size:2rem}
+.rescue h4{font-family:var(--display);font-size:1.15rem;margin:16px 0 8px;line-height:1.25}
+.rescue p{color:var(--muted);font-size:.9rem;margin-top:auto}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:center}
+.score{font-family:var(--display);font-weight:800;font-size:7rem;line-height:.9;letter-spacing:-.04em}
+.score + .stars{font-size:1.4rem;margin:10px 0 6px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;font-family:var(--display);font-size:1.05rem;line-height:1.35;font-weight:500}
+.quote span{display:block;margin-top:16px;font-family:var(--body);font-size:.82rem;color:var(--muted);font-weight:500}
+
+/* area + hours */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:36px}
+.panel h3{font-family:var(--display);font-size:1.5rem;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.88rem;color:#c5cedb}
+.panel iframe{width:100%;height:230px;border:0;border-radius:14px;filter:grayscale(1) invert(.92) contrast(.85)}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:12px 16px;border-radius:12px;font-size:.98rem}
+.hours li.today{background:var(--ink);color:#05060a;font-weight:600}
+.panel .btn{margin-top:22px}
+
+/* final cta */
+.final{text-align:center;padding:120px 0;position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;left:50%;top:50%;width:900px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(79,209,255,.14),transparent)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+.final .cta{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* mobile bar */
+.mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:8px;padding:8px;border-radius:999px;background:rgba(17,23,32,.92);backdrop-filter:blur(12px);border:1px solid var(--line)}
+.mbar a{flex:1;text-align:center;padding:14px;border-radius:999px;font-weight:600}
+.mbar a:first-child{background:var(--accent);color:#04121a}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero .wrap,.reviews,.visit{grid-template-columns:1fr}
+  .packs,.steps,.quotes{grid-template-columns:1fr}
+  .addons,.rescues{grid-template-columns:1fr 1fr}
+  .links a:not(.btn){display:none}
+  .hero{padding:50px 0 70px}
+  section{padding:80px 0}
+}
+@media (max-width:620px){
+  .addons,.rescues{grid-template-columns:1fr}
+  .mbar{display:flex}
+  .links{display:none}
+  .score{font-size:5rem}
+  .panel{padding:26px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .track,.shine{animation:none}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="ribbon">Preview built for PRK Auto Mobile Detailing · not live yet</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo"><b>PRK</b> Auto <span>Mobile Detailing</span></a>
+    <div class="links">
+      <a href="#packages">Packages</a>
+      <a href="#addons">Add-ons</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service area</a>
+      <a href="tel:+16192537664" class="btn btn-main">Call now</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="status rv"><span class="dot" id="dot"></span><span id="statusText">Open every day · 7 AM – 7 PM</span></div>
+      <h1 class="rv">Showroom clean.<br><em>In your driveway.</em></h1>
+      <p class="lead rv">Mobile interior and exterior detailing across Rancho Bernardo, Poway and North County San Diego. Parwiz and the PRK team come to your home or work, so you never leave the house.</p>
+      <div class="cta rv">
+        <a class="btn btn-main" href="tel:+16192537664">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          (619) 253-7664
+        </a>
+        <a class="btn btn-ghost" href="sms:+16192537664">Text for a quote</a>
+      </div>
+      <div class="proof rv"><span class="stars">★★★★★</span><span><b>5.0</b> from <b>82</b> Google reviews</span></div>
+    </div>
+
+    <!-- Before / after slider: drawn in code, no photos needed -->
+    <div class="ba rv" id="ba" style="--pos:50%">
+      <div class="floor"></div>
+      <svg class="before" viewBox="0 0 600 410" aria-hidden="true">
+        <defs>
+          <linearGradient id="dBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6556"/><stop offset="1" stop-color="#3a352d"/></linearGradient>
+          <pattern id="dirt" width="40" height="40" patternUnits="userSpaceOnUse">
+            <circle cx="6" cy="8" r="2.2" fill="#2b241a" opacity=".55"/><circle cx="24" cy="18" r="1.6" fill="#2b241a" opacity=".5"/>
+            <circle cx="33" cy="34" r="2.6" fill="#2b241a" opacity=".45"/><circle cx="14" cy="30" r="1.2" fill="#2b241a" opacity=".6"/>
+          </pattern>
+        </defs>
+        <g transform="translate(0,90)">
+          <ellipse cx="300" cy="250" rx="270" ry="16" fill="#000" opacity=".5"/>
+          <path d="M40 215 L42 178 Q48 156 92 150 L175 140 Q218 98 270 88 L378 85 Q430 88 470 136 L540 146 Q566 152 566 178 L566 215 Z" fill="url(#dBody)"/>
+          <path d="M40 215 L42 178 Q48 156 92 150 L175 140 Q218 98 270 88 L378 85 Q430 88 470 136 L540 146 Q566 152 566 178 L566 215 Z" fill="url(#dirt)"/>
+          <path d="M40 200 Q120 190 170 210 Q240 196 300 212 Q380 194 440 212 Q500 196 566 205 L566 215 L40 215Z" fill="#3a2c1c" opacity=".7"/>
+          <path d="M222 136 Q250 104 282 98 L306 98 L306 136 Z" fill="#4c4e4c" opacity=".9"/>
+          <path d="M318 98 L372 96 Q408 100 440 136 L318 136 Z" fill="#4c4e4c" opacity=".9"/>
+          <path d="M230 130 Q260 112 290 106" stroke="#6b6a62" stroke-width="5" opacity=".5" fill="none"/>
+          <circle cx="150" cy="215" r="40" fill="#141210"/><circle cx="150" cy="215" r="22" fill="#4a463e"/><circle cx="150" cy="215" r="6" fill="#2a2722"/>
+          <circle cx="462" cy="215" r="40" fill="#141210"/><circle cx="462" cy="215" r="22" fill="#4a463e"/><circle cx="462" cy="215" r="6" fill="#2a2722"/>
+          <rect x="548" y="160" width="14" height="10" rx="3" fill="#8c8466" opacity=".6"/>
+        </g>
+      </svg>
+      <svg class="after" viewBox="0 0 600 410" aria-hidden="true">
+        <defs>
+          <linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fd6"/><stop offset=".55" stop-color="#16397a"/><stop offset="1" stop-color="#0b1e45"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe6ff"/><stop offset="1" stop-color="#1b2c45"/></linearGradient>
+          <linearGradient id="gleam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="bodyClip"><path d="M40 215 L42 178 Q48 156 92 150 L175 140 Q218 98 270 88 L378 85 Q430 88 470 136 L540 146 Q566 152 566 178 L566 215 Z"/></clipPath>
+        </defs>
+        <rect width="600" height="410" fill="#0b1119"/>
+        <rect y="287" width="600" height="123" fill="#070a0f"/>
+        <g transform="translate(0,90)">
+          <ellipse cx="300" cy="250" rx="270" ry="16" fill="#000" opacity=".6"/>
+          <path d="M40 215 L42 178 Q48 156 92 150 L175 140 Q218 98 270 88 L378 85 Q430 88 470 136 L540 146 Q566 152 566 178 L566 215 Z" fill="url(#cBody)"/>
+          <path d="M60 168 Q200 150 560 164" stroke="#bfe9ff" stroke-width="3" opacity=".55" fill="none"/>
+          <g clip-path="url(#bodyClip)"><rect class="shine" x="0" y="60" width="90" height="200" fill="url(#gleam)" transform="skewX(-20)"/></g>
+          <path d="M222 136 Q250 104 282 98 L306 98 L306 136 Z" fill="url(#glass)"/>
+          <path d="M318 98 L372 96 Q408 100 440 136 L318 136 Z" fill="url(#glass)"/>
+          <circle cx="150" cy="215" r="40" fill="#05070a"/><circle cx="150" cy="215" r="24" fill="#cfd8e3"/><circle cx="150" cy="215" r="16" fill="#8b98a8"/><circle cx="150" cy="215" r="5" fill="#eef2f7"/>
+          <circle cx="462" cy="215" r="40" fill="#05070a"/><circle cx="462" cy="215" r="24" fill="#cfd8e3"/><circle cx="462" cy="215" r="16" fill="#8b98a8"/><circle cx="462" cy="215" r="5" fill="#eef2f7"/>
+          <rect x="548" y="160" width="14" height="10" rx="3" fill="#fff6c9"/>
+          <path d="M40 222 Q300 236 566 222" stroke="#4fd1ff" stroke-width="2" opacity=".25" fill="none"/>
+        </g>
+        <g fill="#fff"><path d="M520 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".8"/><path d="M90 110l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".6"/></g>
+      </svg>
+      <span class="tag t1">Before</span><span class="tag t2">After PRK</span>
+      <div class="handle"></div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Drag to compare before and after">
+      <div class="hint">Drag to compare</div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true">
+  <div class="track">
+    <span>Interior detailing</span><i>✦</i><span>Exterior wash &amp; wax</span><i>✦</i><span>Pet hair removal</span><i>✦</i><span>Odor removal</span><i>✦</i><span>Stain removal</span><i>✦</i><span>Headlight restoration</span><i>✦</i><span>Motorcycles</span><i>✦</i><span>Same-day when we can</span><i>✦</i>
+    <span>Interior detailing</span><i>✦</i><span>Exterior wash &amp; wax</span><i>✦</i><span>Pet hair removal</span><i>✦</i><span>Odor removal</span><i>✦</i><span>Stain removal</span><i>✦</i><span>Headlight restoration</span><i>✦</i><span>Motorcycles</span><i>✦</i><span>Same-day when we can</span><i>✦</i>
+  </div>
+</div>
+
+<!-- PRICES: Maintenance Detail ($100 sedan / $120 SUV) is from PRK's own listing. The rest are PLACEHOLDERS: confirm with Parwiz -->
+<section id="packages">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Packages</div>
+        <h2 class="rv">Pick a package.<br>We bring the shine.</h2>
+      </div>
+      <div class="toggle rv" role="tablist" aria-label="Vehicle size">
+        <button class="on" data-size="sedan" role="tab" aria-selected="true">Sedan / Coupe</button>
+        <button data-size="suv" role="tab" aria-selected="false">SUV / Truck</button>
+      </div>
+    </div>
+    <div class="packs">
+      <div class="pack rv">
+        <h3>Maintenance Detail</h3>
+        <p class="for">For cars that are kept in decent shape</p>
+        <div class="price"><small>from</small>$<span data-sedan="100" data-suv="120">100</span></div>
+        <ul>
+          <li>Hand wash &amp; dry</li>
+          <li>Wheels, tires &amp; tire shine</li>
+          <li>Interior vacuum &amp; wipe-down</li>
+          <li>Windows inside &amp; out</li>
+        </ul>
+        <a class="btn btn-ghost" href="sms:+16192537664">Book this</a>
+      </div>
+      <div class="pack best rv">
+        <span class="badge">Most booked</span>
+        <h3>Full Detail</h3>
+        <p class="for">Inside and out, every nook and cranny</p>
+        <div class="price"><small>from</small>$<span data-sedan="180" data-suv="220">180</span></div>
+        <ul>
+          <li>Everything in Maintenance</li>
+          <li>Deep interior shampoo &amp; steam</li>
+          <li>Plastics &amp; trim conditioned</li>
+          <li>Clay bar &amp; spray wax</li>
+          <li>About 3 hours, at your place</li>
+        </ul>
+        <a class="btn btn-main" href="sms:+16192537664">Book this</a>
+      </div>
+      <div class="pack rv">
+        <h3>Interior Reset</h3>
+        <p class="for">Kids, dogs, road trips, we've seen it all</p>
+        <div class="price"><small>from</small>$<span data-sedan="150" data-suv="180">150</span></div>
+        <ul>
+          <li>Seats &amp; carpets shampooed</li>
+          <li>Stain &amp; spill treatment</li>
+          <li>Pet hair pulled out</li>
+          <li>Odor treatment</li>
+        </ul>
+        <a class="btn btn-ghost" href="sms:+16192537664">Book this</a>
+      </div>
+    </div>
+    <p class="note">Every price depends on the condition of the vehicle. Text a couple of photos for an exact quote.</p>
+  </div>
+</section>
+
+<section id="addons" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Add-ons</div>
+        <h2 class="rv">Make it yours.</h2>
+      </div>
+      <p class="sub rv" style="margin:0">Add any of these to a package. We'll tell you up front if your car needs it.</p>
+    </div>
+    <div class="addons">
+      <div class="addon rv"><div class="ic">🐾</div><h4>Pet hair removal</h4><p>Every last hair, out of the carpet and seats.</p><div class="p">+ $30</div></div>
+      <div class="addon rv"><div class="ic">💡</div><h4>Headlight restoration</h4><p>Foggy, yellow lights made clear again. Way cheaper than new ones.</p><div class="p">+ $60</div></div>
+      <div class="addon rv"><div class="ic">✨</div><h4>Clay bar &amp; wax</h4><p>Glass-smooth paint with a deep, protected shine.</p><div class="p">+ $50</div></div>
+      <div class="addon rv"><div class="ic">🌬️</div><h4>Odor removal</h4><p>Smoke, food, pets. Gone, not covered up.</p><div class="p">+ $40</div></div>
+      <div class="addon rv"><div class="ic">🧽</div><h4>Stain removal</h4><p>Coffee, juice, even paint on the floor mats.</p><div class="p">+ $25</div></div>
+      <div class="addon rv"><div class="ic">⚙️</div><h4>Engine bay</h4><p>Degreased and dressed so it looks factory-fresh.</p><div class="p">+ $40</div></div>
+      <div class="addon rv"><div class="ic">🏍️</div><h4>Motorcycles</h4><p>Bikes washed and detailed, same care as the cars.</p><div class="p">from $60</div></div>
+      <div class="addon rv"><div class="ic">⚡</div><h4>Same-day help</h4><p>Spills, emergencies, selling tomorrow? Call. We'll try to fit you in.</p><div class="p">Just call</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2 class="rv" style="margin-bottom:44px">Three steps. Zero driving.</h2>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h3>Text or call</h3><p>Send a photo of your car and tell us what it needs. You'll get a straight price, fast.</p></div>
+      <div class="step rv"><div class="n">02</div><h3>We pull up</h3><p>We come to your home or office, any day of the week, 7 AM to 7 PM.</p></div>
+      <div class="step rv"><div class="n">03</div><h3>Drive away clean</h3><p>Most full details take about 3 hours. Your car comes back looking dealership-new.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Real jobs</div>
+        <h2 class="rv">No mess too big.</h2>
+      </div>
+      <p class="sub rv" style="margin:0">A few of the cars our customers told Google about.</p>
+    </div>
+    <div class="rescues">
+      <div class="rescue rv"><div class="e">🧯</div><h4>Fire extinguisher went off inside</h4><p>Moving day, Saturday morning. PRK showed up within the hour and got it all out.</p></div>
+      <div class="rescue rv"><div class="e">🪟</div><h4>Broken windshield, glass everywhere</h4><p>Every piece found. Days later, still not one shard.</p></div>
+      <div class="rescue rv"><div class="e">🐕</div><h4>Dog hair that wouldn't quit</h4><p>The owner had tried for months. Gone in one visit.</p></div>
+      <div class="rescue rv"><div class="e">🧃</div><h4>Years of grandkids &amp; chocolate milk</h4><p>A minivan that had never been detailed, back to like-new.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap reviews">
+    <div class="rv">
+      <div class="eyebrow">Google reviews</div>
+      <div class="score">5.0</div>
+      <div class="stars">★★★★★</div>
+      <p style="color:var(--muted)">82 reviews. Every single one is five stars.</p>
+      <a class="btn btn-ghost" style="margin-top:24px" href="https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z" target="_blank" rel="noopener">Read them on Google →</a>
+    </div>
+    <div class="quotes">
+      <div class="quote rv">"2017 looks like 2027."<span>Google review</span></div>
+      <div class="quote rv">"Every nook and cranny was meticulously cleaned."<span>Google review</span></div>
+      <div class="quote rv">"Came on an hour's notice the day before I drove cross country."<span>Google review</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="area" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Where we go</div>
+    <h2 class="rv" style="margin-bottom:40px">We come to you.</h2>
+    <div class="visit">
+      <div class="panel rv">
+        <h3>Service area</h3>
+        <!-- SERVICE AREA: guessed from location, confirm with Parwiz -->
+        <div class="chips"><span>Rancho Bernardo</span><span>Poway</span><span>4S Ranch</span><span>Carmel Mountain</span><span>Sabre Springs</span><span>Scripps Ranch</span><span>Rancho Peñasquitos</span><span>Escondido</span></div>
+        <iframe title="PRK service area map" loading="lazy" src="https://www.google.com/maps?q=Rancho+Bernardo,+San+Diego,+CA&z=11&output=embed"></iframe>
+      </div>
+      <div class="panel rv">
+        <h3>Hours</h3>
+        <ul class="hours" id="hours"></ul>
+        <a class="btn btn-main" href="sms:+16192537664">Text to book</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="eyebrow">Ready when you are</div>
+    <h2 class="rv">Your car's next glow-up<br>is one text away.</h2>
+    <div class="cta rv">
+      <a class="btn btn-main" href="sms:+16192537664">Text (619) 253-7664</a>
+      <a class="btn btn-ghost" href="tel:+16192537664">Or call</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo"><b>PRK</b> Auto <span>Mobile Detailing</span></a>
+    <div>Mobile detailing · Rancho Bernardo &amp; North County San Diego · (619) 253-7664</div>
+    <div>© <span id="yr"></span> PRK Auto Mobile Detailing</div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a href="tel:+16192537664">Call</a>
+  <a href="sms:+16192537664">Text</a>
+</div>
+
+<script>
+// Before / after slider
+const ba = document.getElementById("ba"), range = document.getElementById("baRange");
+range.addEventListener("input", () => ba.style.setProperty("--pos", range.value + "%"));
+
+// Sedan / SUV price toggle
+document.querySelectorAll(".toggle button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".toggle button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+  document.querySelectorAll("[data-sedan]").forEach(p => p.textContent = p.dataset[b.dataset.size]);
+}));
+
+// Hours: open every day 7 AM - 7 PM (San Diego time)
+const OPEN = 7, CLOSE = 19;
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const pt = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
+const today = pt.getDay(), hr = pt.getHours() + pt.getMinutes() / 60;
+const ul = document.getElementById("hours");
+[1,2,3,4,5,6,0].forEach(d => {
+  const li = document.createElement("li");
+  if (d === today) li.className = "today";
+  li.innerHTML = `<span>${DAYS[d]}${d === today ? " · Today" : ""}</span><span>7 AM – 7 PM</span>`;
+  ul.appendChild(li);
+});
+const open = hr >= OPEN && hr < CLOSE;
+document.getElementById("dot").classList.toggle("on", open);
+document.getElementById("statusText").textContent = open
+  ? "Open now · until 7 PM"
+  : (hr < OPEN ? "Opens today at 7 AM" : "Closed now · opens tomorrow at 7 AM");
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
