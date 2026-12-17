@@ -203,6 +203,41 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
 @media (max-width:980px){.compare,.areaGrid{grid-template-columns:1fr}.ggrid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.ggrid{grid-template-columns:1fr}.amap{min-height:300px}.lb-prev,.lb-next{top:auto;bottom:20px;margin:0}}
 @media (prefers-reduced-motion:reduce){.amap .pt.on .ring{animation:none}}
+
+/* quote request form */
+.quoteWrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.qside ul{list-style:none;display:grid;gap:12px;margin-top:26px}
+.qside li{display:flex;gap:12px;color:#c5cedb}
+.qside li:before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(62,224,143,.15);color:var(--good);font-size:.8rem;font-weight:700}
+.qform{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qform .full{grid-column:1/-1}
+.qform label{display:grid;gap:7px;font-size:.85rem;font-weight:600;color:#c5cedb}
+.qform input,.qform select,.qform textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f16;color:var(--ink);font:500 .95rem var(--body);transition:border-color .2s,box-shadow .2s}
+.qform textarea{min-height:96px;resize:vertical}
+.qform input:focus,.qform select:focus,.qform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,209,255,.18)}
+.qform .err{border-color:#ff6b6b!important}
+.qform .msg{font-size:.82rem;color:#ff8a8a;min-height:1em}
+.qform .btn{justify-content:center;font-size:1rem;padding:16px}
+.qform .fine{color:var(--muted);font-size:.8rem}
+.qdone{display:none;grid-column:1/-1;padding:22px;border-radius:16px;background:rgba(62,224,143,.08);border:1px solid rgba(62,224,143,.3)}
+.qdone.show{display:block}
+.qdone h4{font-family:var(--display);font-size:1.25rem;margin-bottom:6px}
+.qdone p{color:#c5cedb;font-size:.92rem}
+.qdone pre{white-space:pre-wrap;font:500 .88rem var(--body);background:#0a0f16;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;color:#c5cedb}
+.qdone .cta{margin:0}
+.hp{position:absolute;left:-9999px}
+
+/* home FAQ */
+.faqH details{border-bottom:1px solid var(--line);padding:20px 4px}
+.faqH summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--display);font-size:1.15rem;font-weight:700;transition:color .2s}
+.faqH summary:hover{color:var(--accent)}
+.faqH summary::-webkit-details-marker{display:none}
+.faqH summary:after{content:"+";flex:none;font-size:1.5rem;color:var(--accent);transition:transform .25s}
+.faqH details[open] summary:after{transform:rotate(45deg)}
+.faqH p{color:var(--muted);margin-top:10px;max-width:780px}
+.faqH .cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+@media (max-width:980px){.quoteWrap,.faqH .cols{grid-template-columns:1fr}}
+@media (max-width:620px){.qform{grid-template-columns:1fr;padding:24px}}
 </style>
 </head>
 <body id="top">
@@ -218,6 +253,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
       <a href="#results">Before &amp; after</a>
       <a href="#gallery">Gallery</a>
       <a href="#area">Service area</a>
+      <a href="#faq">FAQ</a>
       <a href="tel:+16192537664" class="btn btn-main">Call now</a>
     </div>
   </div>
@@ -236,7 +272,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
         </a>
         <a class="btn btn-ghost" href="sms:+16192537664">Text for a quote</a>
       </div>
-      <a class="proof rv" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span><span><b>5.0</b> from <b>82</b> Google reviews</span><u>Read them →</u></a>
+      <a class="proof rv" href="https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z/data=!4m8!3m7!1s0x80dbf7da503fb979:0x9a0575e452c4d544!8m2!3d33.0265196!4d-117.0808719!9m1!1b1!16s%2Fg%2F11v61j9shh" target="_blank" rel="noopener"><span class="stars">★★★★★</span><span><b>5.0</b> from <b>82</b> Google reviews</span><u>Read them →</u></a>
     </div>
 
     <!-- Before / after slider: drawn in code, no photos needed -->
@@ -309,13 +345,13 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
       <div class="score">5.0</div>
       <div class="stars">★★★★★</div>
       <p style="color:var(--muted)">82 reviews. Every single one is five stars.</p>
-      <a class="btn btn-ghost" style="margin-top:24px" data-reviews target="_blank" rel="noopener">Read all 82 on Google →</a>
+      <a class="btn btn-ghost" style="margin-top:24px" href="https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z/data=!4m8!3m7!1s0x80dbf7da503fb979:0x9a0575e452c4d544!8m2!3d33.0265196!4d-117.0808719!9m1!1b1!16s%2Fg%2F11v61j9shh" target="_blank" rel="noopener">Read all 82 on Google →</a>
     </div>
     <div>
       <div class="quotes">
-        <a class="quote rv" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span>"2017 looks like 2027."<span>Google review</span></a>
-        <a class="quote rv" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span>"Every nook and cranny was meticulously cleaned."<span>Google review</span></a>
-        <a class="quote rv" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span>"Came on an hour's notice the day before I drove cross country."<span>Google review</span></a>
+        <a class="quote rv" href="https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z/data=!4m8!3m7!1s0x80dbf7da503fb979:0x9a0575e452c4d544!8m2!3d33.0265196!4d-117.0808719!9m1!1b1!16s%2Fg%2F11v61j9shh" target="_blank" rel="noopener"><span class="stars">★★★★★</span>"2017 looks like 2027."<span>Google review</span></a>
+        <a class="quote rv" href="https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z/data=!4m8!3m7!1s0x80dbf7da503fb979:0x9a0575e452c4d544!8m2!3d33.0265196!4d-117.0808719!9m1!1b1!16s%2Fg%2F11v61j9shh" target="_blank" rel="noopener"><span class="stars">★★★★★</span>"Every nook and cranny was meticulously cleaned."<span>Google review</span></a>
+        <a class="quote rv" href="https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z/data=!4m8!3m7!1s0x80dbf7da503fb979:0x9a0575e452c4d544!8m2!3d33.0265196!4d-117.0808719!9m1!1b1!16s%2Fg%2F11v61j9shh" target="_blank" rel="noopener"><span class="stars">★★★★★</span>"Came on an hour's notice the day before I drove cross country."<span>Google review</span></a>
       </div>
       <div class="mentions rv" aria-label="What customers mention most">
         <span>Attention to detail <b>14</b></span><span>Friendly staff <b>10</b></span><span>Fair pricing <b>9</b></span><span>Punctuality <b>9</b></span><span>Odor removal <b>3</b></span><span>Stain removal <b>3</b></span><span>Deep cleaning <b>3</b></span>
@@ -375,7 +411,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
           <li>Priced by vehicle size</li>
           <li>Add extras like pet hair or clay &amp; wax</li>
         </ul>
-        <a class="btn btn-ghost" data-pack="maintenance" href="package.html?p=maintenance">See details →</a>
+        <a class="btn btn-ghost" data-pack="maintenance" href="maintenance.html">See details →</a>
       </div>
       <div class="pack best rv">
         <span class="badge">Most complete</span>
@@ -388,7 +424,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
           <li>Plastics conditioned inside &amp; out</li>
           <li>About 3 hours, at your place</li>
         </ul>
-        <a class="btn btn-main" data-pack="full-detail" href="package.html?p=full-detail">See details →</a>
+        <a class="btn btn-main" data-pack="full-detail" href="full-detail.html">See details →</a>
       </div>
       <div class="pack rv">
         <h3>Interior Reset</h3>
@@ -400,7 +436,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
           <li>Stain removal</li>
           <li>Carpet &amp; seat deep clean</li>
         </ul>
-        <a class="btn btn-ghost" data-pack="interior-reset" href="package.html?p=interior-reset">See details →</a>
+        <a class="btn btn-ghost" data-pack="interior-reset" href="interior-reset.html">See details →</a>
       </div>
     </div>
     <p class="note">Every price depends on the condition of the vehicle. Text a couple of photos for an exact quote.</p>
@@ -478,8 +514,17 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
       <div class="areaGrid">
         <div>
           <h3>Pick your neighborhood</h3>
-          <div class="chips" id="chips" role="group" aria-label="Pick your neighborhood"></div>
-          <div class="areaInfo" id="areaInfo" aria-live="polite"></div>
+          <div class="chips" id="chips" role="group" aria-label="Pick your neighborhood">
+            <button class="on" data-i="0" data-x="337" data-y="240" data-q="Rancho Bernardo, San Diego, CA" data-d="Home base. PRK is based right here in Rancho Bernardo, so this is the quickest place to get to." aria-pressed="true">Rancho Bernardo</button>
+            <button data-i="1" data-x="487" data-y="350" data-q="Poway, CA" data-d="Just east of Rancho Bernardo, from Old Poway to the Poway Road corridor." aria-pressed="false">Poway</button>
+            <button data-i="2" data-x="150" data-y="258" data-q="4S Ranch, San Diego, CA" data-d="Neighborhoods west of the I-15, a short drive from Rancho Bernardo." aria-pressed="false">4S Ranch</button>
+            <button data-i="3" data-x="262" data-y="332" data-q="Carmel Mountain, San Diego, CA" data-d="Homes around Carmel Mountain Ranch, minutes south of Rancho Bernardo." aria-pressed="false">Carmel Mountain</button>
+            <button data-i="4" data-x="262" data-y="398" data-q="Sabre Springs, San Diego, CA" data-d="Right where the I-15 meets SR-56." aria-pressed="false">Sabre Springs</button>
+            <button data-i="5" data-x="225" data-y="470" data-q="Scripps Ranch, San Diego, CA" data-d="Neighborhoods around Lake Miramar, south along the I-15." aria-pressed="false">Scripps Ranch</button>
+            <button data-i="6" data-x="112" data-y="380" data-q="Rancho Peñasquitos, San Diego, CA" data-d="Along SR-56, west of the I-15." aria-pressed="false">Rancho Peñasquitos</button>
+            <button data-i="7" data-x="300" data-y="66" data-q="Escondido, CA" data-d="North of Rancho Bernardo, just up the I-15." aria-pressed="false">Escondido</button>
+          </div>
+          <div class="areaInfo" id="areaInfo" aria-live="polite"><span class="k"><i></i>In our service area</span><h4>Rancho Bernardo</h4><p>Home base. PRK is based right here in Rancho Bernardo, so this is the quickest place to get to. Text your address to book.</p><a href="https://www.google.com/maps/search/Rancho%20Bernardo%2C%20San%20Diego%2C%20CA" target="_blank" rel="noopener">Open Rancho Bernardo in Google Maps →</a></div>
         </div>
         <div class="amap" id="amap">
           <svg viewBox="0 0 600 520" role="img" aria-label="Map of PRK's service area">
@@ -492,7 +537,16 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
             <path class="road" d="M75 390 C150 384 220 384 290 372"/>
             <text class="roadl" x="318" y="120">I-15</text>
             <text class="roadl" x="120" y="408">SR-56</text>
-            <g id="pts"></g>
+            <g id="pts">
+              <g class="pt on" data-i="0" tabindex="0" role="button" aria-label="Rancho Bernardo"><circle class="ring" cx="337" cy="240" r="11"/><circle class="d" cx="337" cy="240" r="8"/><text x="353" y="245" text-anchor="start">Rancho Bernardo</text></g>
+              <g class="pt" data-i="1" tabindex="0" role="button" aria-label="Poway"><circle class="ring" cx="487" cy="350" r="11"/><circle class="d" cx="487" cy="350" r="8"/><text x="471" y="355" text-anchor="end">Poway</text></g>
+              <g class="pt" data-i="2" tabindex="0" role="button" aria-label="4S Ranch"><circle class="ring" cx="150" cy="258" r="11"/><circle class="d" cx="150" cy="258" r="8"/><text x="166" y="263" text-anchor="start">4S Ranch</text></g>
+              <g class="pt" data-i="3" tabindex="0" role="button" aria-label="Carmel Mountain"><circle class="ring" cx="262" cy="332" r="11"/><circle class="d" cx="262" cy="332" r="8"/><text x="278" y="337" text-anchor="start">Carmel Mountain</text></g>
+              <g class="pt" data-i="4" tabindex="0" role="button" aria-label="Sabre Springs"><circle class="ring" cx="262" cy="398" r="11"/><circle class="d" cx="262" cy="398" r="8"/><text x="278" y="403" text-anchor="start">Sabre Springs</text></g>
+              <g class="pt" data-i="5" tabindex="0" role="button" aria-label="Scripps Ranch"><circle class="ring" cx="225" cy="470" r="11"/><circle class="d" cx="225" cy="470" r="8"/><text x="241" y="475" text-anchor="start">Scripps Ranch</text></g>
+              <g class="pt" data-i="6" tabindex="0" role="button" aria-label="Rancho Peñasquitos"><circle class="ring" cx="112" cy="380" r="11"/><circle class="d" cx="112" cy="380" r="8"/><text x="128" y="385" text-anchor="start">Rancho Peñasquitos</text></g>
+              <g class="pt" data-i="7" tabindex="0" role="button" aria-label="Escondido"><circle class="ring" cx="300" cy="66" r="11"/><circle class="d" cx="300" cy="66" r="8"/><text x="316" y="71" text-anchor="start">Escondido</text></g>
+            </g>
           </svg>
           <div class="legend">Approximate map · tap a dot</div>
         </div>
@@ -515,12 +569,71 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
   </div>
 </section>
 
+<!-- QUOTE REQUEST FORM
+     Works right now with no backend: on submit it builds a text message to Parwiz ((619) 253-7664) with every field filled in.
+     To ALSO receive requests by email / in a dashboard: create a free form endpoint (for example Formspree or Web3Forms),
+     paste its URL into FORM_ENDPOINT in the script at the bottom of this page, and submissions will be POSTed there. -->
+<section id="quote">
+  <div class="wrap quoteWrap">
+    <div class="qside">
+      <div class="eyebrow">Free quote</div>
+      <h2 class="rv">Get your price<br>in one text.</h2>
+      <p class="sub rv">Tell us about your car and where it's parked. Parwiz will reply with a price and a time that works for you.</p>
+      <ul class="rv">
+        <li>No obligation, no deposit to get a quote</li>
+        <li>Every price is based on your car's size and condition</li>
+        <li>Open every day, 7 AM – 7 PM</li>
+      </ul>
+    </div>
+    <form class="qform rv" id="qform" novalidate>
+      <label>Your name<input name="name" id="qName" autocomplete="name" required placeholder="First name"><span class="msg"></span></label>
+      <label>Phone<input name="phone" id="qPhone" type="tel" autocomplete="tel" required placeholder="(858) 555-0123"><span class="msg"></span></label>
+      <label>Vehicle<select name="vehicle" id="qVehicle" required>
+        <option value="">Choose one</option><option>Sedan / Coupe</option><option>SUV</option><option>Truck</option><option>Minivan</option><option>Motorcycle</option>
+      </select><span class="msg"></span></label>
+      <label>Package<select name="package" id="qPack">
+        <option>Not sure yet</option><option>Maintenance Detail</option><option>Full Detail</option><option>Interior Reset</option>
+      </select><span class="msg"></span></label>
+      <label>Neighborhood<select name="area" id="qArea">
+        <option>Rancho Bernardo</option><option>Poway</option><option>4S Ranch</option><option>Carmel Mountain</option><option>Sabre Springs</option><option>Scripps Ranch</option><option>Rancho Peñasquitos</option><option>Escondido</option><option>Somewhere else</option>
+      </select><span class="msg"></span></label>
+      <label>Preferred day<input name="day" id="qDay" type="date"><span class="msg"></span></label>
+      <label class="full">Anything we should know?<textarea name="notes" id="qNotes" placeholder="Pet hair, a stain, a smell, selling the car soon..."></textarea><span class="msg"></span></label>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-main full" type="submit" id="qSubmit">Get my free quote →</button>
+      <p class="fine full">We only use your number to reply about your quote.</p>
+      <div class="qdone" id="qdone" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ: answers use only what PRK's listing and Google reviews confirm -->
+<section id="faq" class="faqH" style="padding-top:0">
+  <div class="wrap cols">
+    <div>
+      <div class="eyebrow">FAQ</div>
+      <h2 class="rv">Questions,<br>answered.</h2>
+      <p class="sub rv">Still wondering about something? Text <a href="sms:+16192537664" style="color:var(--accent)">(619) 253-7664</a>.</p>
+    </div>
+    <div>
+      <details class="rv" open><summary>Do you really come to me?</summary><p>Yes. PRK is fully mobile and details your car at your home or work. You never have to drive anywhere.</p></details>
+      <details class="rv"><summary>How much does a detail cost?</summary><p>The Maintenance Detail starts at $100 for sedans and coupes and $120 for SUVs and trucks. Every price depends on the condition of the vehicle, so the Full Detail, Interior Reset and add-ons are priced by quote. Text a couple of photos for an exact price.</p></details>
+      <details class="rv"><summary>What are your hours?</summary><p>Every day, 7 AM to 7 PM, including weekends.</p></details>
+      <details class="rv"><summary>Which areas do you cover?</summary><p>Rancho Bernardo and nearby North County San Diego neighborhoods, including Poway, 4S Ranch, Carmel Mountain, Sabre Springs, Scripps Ranch, Rancho Peñasquitos and Escondido. Not on the list? Text your address and ask.</p></details>
+      <details class="rv"><summary>Can you fit me in last-minute?</summary><p>Sometimes. Customers have booked PRK on short notice, even within the hour. Call to check today's openings.</p></details>
+      <details class="rv"><summary>Do you detail motorcycles?</summary><p>Yes. Regular customers have both their cars and motorcycles washed and detailed by PRK.</p></details>
+      <details class="rv"><summary>How long does it take?</summary><p>A Full Detail takes about 3 hours, based on what customers report. It depends on the vehicle and the package.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap">
     <div class="eyebrow">Ready when you are</div>
     <h2 class="rv">Your car's next glow-up<br>is one text away.</h2>
     <div class="cta rv">
-      <a class="btn btn-main" href="sms:+16192537664">Text (619) 253-7664</a>
+      <a class="btn btn-main" href="#quote">Get a free quote</a>
+      <a class="btn btn-ghost" href="sms:+16192537664">Text (619) 253-7664</a>
       <a class="btn btn-ghost" href="tel:+16192537664">Or call</a>
     </div>
   </div>
@@ -534,15 +647,14 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
   </div>
 </footer>
 
+<a class="fquote" href="#quote">Get a free quote</a>
 <div class="mbar">
   <a href="tel:+16192537664">Call</a>
-  <a href="sms:+16192537664">Text</a>
+  <a href="#quote">Free quote</a>
 </div>
 
 <script>
 // Real Google reviews for PRK (opens the Reviews tab of his Maps listing)
-const REVIEWS = "https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z/data=!4m8!3m7!1s0x80dbf7da503fb979:0x9a0575e452c4d544!8m2!3d33.0265196!4d-117.0808719!9m1!1b1!16s%2Fg%2F11v61j9shh";
-document.querySelectorAll("[data-reviews]").forEach(a => a.href = REVIEWS);
 
 // Before / after slider
 const ba = document.getElementById("ba"), range = document.getElementById("baRange");
@@ -554,7 +666,7 @@ document.querySelectorAll(".toggle button").forEach(b => b.addEventListener("cli
   size = b.dataset.size;
   document.querySelectorAll(".toggle button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
   document.querySelectorAll("[data-sedan]").forEach(p => p.textContent = p.dataset[size]);
-  document.querySelectorAll("[data-pack]").forEach(a => a.href = `package.html?p=${a.dataset.pack}&size=${size}`);
+  document.querySelectorAll("[data-pack]").forEach(a => a.href = `${a.dataset.pack}.html?size=${size}`);
 }));
 
 // Whole package card is clickable, not just the button
@@ -562,37 +674,21 @@ document.querySelectorAll(".pack").forEach(c => c.addEventListener("click", e =>
   if (!e.target.closest("a")) location.href = c.querySelector("[data-pack]").href;
 }));
 
-// Service area: chips + dots on the map stay in sync
-const AREAS = [
-  {n:"Rancho Bernardo", x:337, y:240, q:"Rancho Bernardo, San Diego, CA", d:"Home base. PRK is based right here in Rancho Bernardo, so this is the quickest place to get to."},
-  {n:"Poway", x:487, y:350, q:"Poway, CA", d:"Just east of Rancho Bernardo, from Old Poway to the Poway Road corridor."},
-  {n:"4S Ranch", x:150, y:258, q:"4S Ranch, San Diego, CA", d:"Neighborhoods west of the I-15, a short drive from Rancho Bernardo."},
-  {n:"Carmel Mountain", x:262, y:332, q:"Carmel Mountain, San Diego, CA", d:"Homes around Carmel Mountain Ranch, minutes south of Rancho Bernardo."},
-  {n:"Sabre Springs", x:262, y:398, q:"Sabre Springs, San Diego, CA", d:"Right where the I-15 meets SR-56."},
-  {n:"Scripps Ranch", x:225, y:470, q:"Scripps Ranch, San Diego, CA", d:"Neighborhoods around Lake Miramar, south along the I-15."},
-  {n:"Rancho Peñasquitos", x:112, y:380, q:"Rancho Peñasquitos, San Diego, CA", d:"Along SR-56, west of the I-15."},
-  {n:"Escondido", x:300, y:66, q:"Escondido, CA", d:"North of Rancho Bernardo, just up the I-15."}
-];
-const chips = document.getElementById("chips"), pts = document.getElementById("pts"), info = document.getElementById("areaInfo"), zone = document.getElementById("zone");
-const NS = "http://www.w3.org/2000/svg";
-AREAS.forEach((a, i) => {
-  const b = document.createElement("button"); b.textContent = a.n; b.onclick = () => pick(i); chips.appendChild(b);
-  const g = document.createElementNS(NS, "g"); g.setAttribute("class", "pt"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", a.n);
-  const left = a.x > 430;
-  g.innerHTML = `<circle class="ring" cx="${a.x}" cy="${a.y}" r="11"/><circle class="d" cx="${a.x}" cy="${a.y}" r="8"/><text x="${left ? a.x - 16 : a.x + 16}" y="${a.y + 5}" text-anchor="${left ? "end" : "start"}">${a.n}</text>`;
-  g.addEventListener("click", () => pick(i));
-  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } });
-  pts.appendChild(g);
-});
+// Service area: chips and map dots are in the HTML; clicking either selects that area
+const chips = [...document.querySelectorAll("#chips button")], pts = [...document.querySelectorAll("#pts .pt")];
+const info = document.getElementById("areaInfo"), zone = document.getElementById("zone");
 function pick(i) {
-  const a = AREAS[i];
-  [...chips.children].forEach((c, j) => c.classList.toggle("on", j === i));
-  [...pts.children].forEach((g, j) => g.classList.toggle("on", j === i));
-  zone.setAttribute("cx", a.x); zone.setAttribute("cy", a.y);
-  info.innerHTML = `<span class="k"><i></i>In our service area</span><h4>${a.n}</h4><p>${a.d} Text your address to book.</p><a href="https://www.google.com/maps/search/${encodeURIComponent(a.q)}" target="_blank" rel="noopener">Open ${a.n} in Google Maps →</a>`;
+  const c = chips[i];
+  chips.forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i); });
+  pts.forEach((g, j) => g.classList.toggle("on", j === i));
+  zone.setAttribute("cx", c.dataset.x); zone.setAttribute("cy", c.dataset.y);
+  const n = c.textContent;
+  info.innerHTML = `<span class="k"><i></i>In our service area</span><h4>${n}</h4><p>${c.dataset.d} Text your address to book.</p><a href="https://www.google.com/maps/search/${encodeURIComponent(c.dataset.q)}" target="_blank" rel="noopener">Open ${n} in Google Maps →</a>`;
   info.classList.remove("flash"); void info.offsetWidth; info.classList.add("flash");
+  const qa = document.getElementById("qArea"); if (qa) qa.value = n;
 }
-pick(0);
+chips.forEach((b, i) => b.addEventListener("click", () => pick(i)));
+pts.forEach((g, i) => { g.addEventListener("click", () => pick(i)); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } }); });
 
 // Before & after: drag (mouse or touch), click, or arrow keys
 const cmp = document.getElementById("cmp"), knob = document.getElementById("knob");
@@ -646,6 +742,54 @@ document.getElementById("statusText").textContent = open
   ? "Open now · until 7 PM"
   : (hr < OPEN ? "Opens today at 7 AM" : "Closed now · opens tomorrow at 7 AM");
 document.getElementById("yr").textContent = new Date().getFullYear();
+
+// ---------- Quote request form ----------
+// Leave FORM_ENDPOINT empty to send requests by text message only.
+// To also collect them online, paste a form endpoint URL here, e.g. "https://formspree.io/f/your-id".
+const FORM_ENDPOINT = "";
+const form = document.getElementById("qform"), done = document.getElementById("qdone");
+const qName = document.getElementById("qName"), qPhone = document.getElementById("qPhone"), qVehicle = document.getElementById("qVehicle");
+const phoneOk = v => v.replace(/\D/g, "").length >= 10;
+function check(el, ok, msg) { el.classList.toggle("err", !ok); el.parentElement.querySelector(".msg").textContent = ok ? "" : msg; return ok; }
+document.getElementById("qPhone").addEventListener("input", e => {
+  const d = e.target.value.replace(/\D/g, "").slice(0, 10);
+  e.target.value = d.length > 6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d;
+});
+document.getElementById("qDay").min = new Date().toISOString().slice(0, 10);
+form.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = Object.fromEntries(new FormData(form));
+  if (f.company) return; // spam bot filled the hidden field
+  const ok = [check(qName, f.name.trim().length > 1, "Please add your name"),
+              check(qPhone, phoneOk(f.phone), "Please add a 10-digit phone number"),
+              check(qVehicle, !!f.vehicle, "Please pick your vehicle")].every(Boolean);
+  if (!ok) { form.querySelector(".err").focus(); return; }
+  const day = f.day ? new Date(f.day + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }) : "Flexible";
+  const msg = `Hi Parwiz! Quote request from your website:\nName: ${f.name.trim()}\nPhone: ${f.phone}\nVehicle: ${f.vehicle}\nPackage: ${f.package}\nArea: ${f.area}\nPreferred day: ${day}` + (f.notes.trim() ? `\nNotes: ${f.notes.trim()}` : "");
+  const smsLink = "sms:+16192537664?&body=" + encodeURIComponent(msg);
+  const btn = document.getElementById("qSubmit");
+  if (FORM_ENDPOINT) {
+    btn.disabled = true; btn.textContent = "Sending...";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+      if (!r.ok) throw new Error(r.status);
+      done.innerHTML = `<h4>Request sent ✓</h4><p>Thanks, ${f.name.trim().split(" ")[0]}! Parwiz will text you back at ${f.phone} with your price.</p>`;
+      done.classList.add("show"); form.reset(); btn.textContent = "Sent ✓"; return;
+    } catch (err) { btn.disabled = false; btn.textContent = "Get my free quote →"; }
+  }
+  done.innerHTML = `<h4>Your quote request is ready ✓</h4><p>Tap <b>Send as text</b> to send it to Parwiz. On a computer, copy it or call instead.</p><pre id="qMsg"></pre><div class="cta"><a class="btn btn-main" href="${smsLink}">Send as text</a><button class="btn btn-ghost" type="button" id="qCopy">Copy message</button><a class="btn btn-ghost" href="tel:+16192537664">Call instead</a></div>`;
+  done.querySelector("#qMsg").textContent = msg;
+  done.classList.add("show");
+  done.querySelector("#qCopy").onclick = async e => { try { await navigator.clipboard.writeText(msg); e.target.textContent = "Copied ✓"; } catch { e.target.textContent = "Select and copy above"; } };
+  if (matchMedia("(pointer:coarse)").matches) location.href = smsLink; // phones: open the text right away
+  done.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+// "Free quote" buttons jump to the form and put the cursor in the first field
+document.querySelectorAll('[href="#quote"]').forEach(a => a.addEventListener("click", () => setTimeout(() => qName.focus({ preventScroll: true }), 600)));
+
+// ---------- Floating "Get a free quote" button: hides while the form is on screen ----------
+const fq = document.querySelector(".fquote");
+new IntersectionObserver(([x]) => fq.classList.toggle("away", x.isIntersecting), { threshold: .15 }).observe(document.getElementById("quote"));
 
 // Reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
