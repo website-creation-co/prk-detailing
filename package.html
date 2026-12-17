@@ -26,14 +26,17 @@
 .pricebox{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:30px 0 22px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .price{font-family:var(--display);font-weight:800;font-size:3.2rem;letter-spacing:-.03em;line-height:1}
 .price small{font-size:.95rem;color:var(--muted);font-weight:500;letter-spacing:0;margin-right:4px}
+.price.quote{font-size:2.2rem}
+.pricebox .qnote{color:var(--muted);font-size:.92rem;max-width:260px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .meta span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.88rem;color:#c5cedb}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 
-.hero-ph{aspect-ratio:4/3}
+.frame{position:relative;border-radius:var(--r);border:1px solid var(--line)}
+.frame.hero{aspect-ratio:4/3;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.gallery .ph{aspect-ratio:4/3;transition:transform .25s,border-color .25s}
-.gallery .ph:hover{transform:var(--lift);border-color:var(--accent)}
+.gallery .frame{aspect-ratio:4/3;transition:transform .3s,border-color .3s}
+.gallery .frame:hover{transform:var(--lift);border-color:var(--accent)}
 
 .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .stepc{display:flex;gap:18px;padding:26px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
@@ -41,6 +44,14 @@
 .stepc .n{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(79,209,255,.12);color:var(--accent);font-family:var(--display);font-weight:800}
 .stepc h4{font-family:var(--display);font-size:1.12rem;margin-bottom:4px}
 .stepc p{color:var(--muted);font-size:.92rem}
+.src{margin-top:14px;color:var(--muted);font-size:.82rem}
+
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ben{padding:26px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#141c28,#0d121a)}
+.ben:hover{transform:var(--lift);border-color:var(--accent)}
+.ben .ic{font-size:1.6rem}
+.ben h4{font-family:var(--display);font-size:1.1rem;margin:12px 0 6px}
+.ben p{color:var(--muted);font-size:.9rem}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px}
@@ -62,7 +73,8 @@
 .faq details[open] summary:after{transform:rotate(45deg)}
 .faq p{color:var(--muted);margin-top:10px;max-width:760px}
 
-.rev{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:34px;border-radius:var(--r);background:linear-gradient(135deg,rgba(79,209,255,.1),rgba(139,123,255,.08));border:1px solid rgba(79,209,255,.25)}
+.rev{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:34px;border-radius:var(--r);background:linear-gradient(135deg,rgba(79,209,255,.1),rgba(139,123,255,.08));border:1px solid rgba(79,209,255,.25);transition:transform .25s,border-color .25s}
+.rev:hover{transform:var(--lift);border-color:var(--accent)}
 .rev .stars{display:block;margin-bottom:10px}
 .rev q{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:600;line-height:1.25;max-width:700px}
 .rev small{display:block;color:var(--muted);margin-top:8px;font-size:.88rem}
@@ -72,7 +84,7 @@
 .other:hover{transform:translateY(-6px);border-color:var(--accent)}
 .other h4{font-family:var(--display);font-size:1.3rem}
 .other p{color:var(--muted);font-size:.9rem}
-.other .go{font-family:var(--display);font-weight:800;font-size:1.6rem;white-space:nowrap}
+.other .go{font-family:var(--display);font-weight:800;font-size:1.3rem;white-space:nowrap}
 
 .final{text-align:center;padding:110px 0}
 .final h2{font-size:clamp(2.2rem,5vw,3.8rem)}
@@ -81,9 +93,10 @@
 @media (max-width:980px){
   .top .wrap,.two,.others{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
+  .benefits{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){
-  .gallery{grid-template-columns:1fr}
+  .gallery,.benefits{grid-template-columns:1fr}
   .cta .btn{flex:1 1 100%;justify-content:center}
   .panel{padding:26px}
   .top{padding:40px 0 60px}
@@ -100,6 +113,7 @@
     <div class="links">
       <a href="index.html#reviews">Reviews</a>
       <a href="index.html#packages">Packages</a>
+      <a href="index.html#gallery">Gallery</a>
       <a href="index.html#area">Service area</a>
       <a href="tel:+16192537664" class="btn btn-main">Call now</a>
     </div>
@@ -110,15 +124,9 @@
   <div class="wrap">
     <div>
       <a class="back rv" href="index.html#packages">← All packages</a>
-      <h1 class="rv" id="name">Full Detail</h1>
+      <h1 class="rv" id="name"></h1>
       <p class="tagline rv" id="tagline"></p>
-      <div class="pricebox rv">
-        <div class="price"><small>from</small>$<span id="price"></span></div>
-        <div class="toggle" role="tablist" aria-label="Vehicle size">
-          <button data-size="sedan" role="tab">Sedan / Coupe</button>
-          <button data-size="suv" role="tab">SUV / Truck</button>
-        </div>
-      </div>
+      <div class="pricebox rv" id="pricebox"></div>
       <div class="meta rv" id="meta"></div>
       <div class="cta rv">
         <a class="btn btn-main" href="tel:+16192537664">
@@ -128,8 +136,8 @@
         <a class="btn btn-ghost" id="textBook" href="sms:+16192537664">Text to book</a>
       </div>
     </div>
-    <!-- PHOTO: replace this placeholder with one of Parwiz's photos for this package -->
-    <div class="ph hero-ph rv" id="heroPh"></div>
+    <!-- PHOTO: swap images/pkg-<package>.svg for one of Parwiz's photos -->
+    <div class="frame hero zoom rv" style="border-radius:var(--r)"><img id="heroImg" alt=""><span class="ph-tag">PLACEHOLDER</span></div>
   </div>
 </header>
 
@@ -137,7 +145,7 @@
   <div class="wrap">
     <div class="eyebrow">The work</div>
     <h2 class="rv" style="margin-bottom:36px">See it for yourself.</h2>
-    <!-- PHOTOS: swap these three placeholders for real before / after / close-up shots -->
+    <!-- PHOTOS: swap images/pkg-<package>-1/2/3.svg for real before / after / close-up shots -->
     <div class="gallery" id="gallery"></div>
   </div>
 </section>
@@ -145,8 +153,17 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow">What's included</div>
-    <h2 class="rv" style="margin-bottom:36px">Every step, done right.</h2>
+    <h2 class="rv" style="margin-bottom:36px">What you get.</h2>
     <div class="steps" id="steps"></div>
+    <p class="src rv">Based on PRK's business listing and what customers describe in their Google reviews. Ask Parwiz for the exact checklist for your car.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Why PRK</div>
+    <h2 class="rv" style="margin-bottom:36px">The benefits.</h2>
+    <div class="benefits" id="benefits"></div>
   </div>
 </section>
 
@@ -157,8 +174,7 @@
       <ul class="good" id="goodFor"></ul>
     </div>
     <div class="panel rv">
-      <h3>Pairs well with</h3>
-      <!-- ADD-ON PRICES ARE PLACEHOLDERS -->
+      <h3>Add-ons</h3>
       <div class="pairs" id="pairs"></div>
     </div>
   </div>
@@ -190,11 +206,12 @@
 
 <section class="final">
   <div class="wrap">
-    <h2 class="rv" id="finalH">Ready for a Full Detail?</h2>
+    <h2 class="rv" id="finalH"></h2>
     <p class="sub rv" style="margin:16px auto 0">We come to you, any day from 7 AM to 7 PM.</p>
     <div class="cta rv">
-      <a class="btn btn-main" href="tel:+16192537664">Call (619) 253-7664</a>
+      <a class="btn btn-main" href="tel:+16192537664">Call to book · (619) 253-7664</a>
       <a class="btn btn-ghost" id="textBook2" href="sms:+16192537664">Text to book</a>
+      <a class="btn btn-ghost" href="index.html#packages">← Back to packages</a>
     </div>
   </div>
 </section>
@@ -216,105 +233,118 @@
 // Real Google reviews for PRK
 const REVIEWS = "https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z/data=!4m8!3m7!1s0x80dbf7da503fb979:0x9a0575e452c4d544!8m2!3d33.0265196!4d-117.0808719!9m1!1b1!16s%2Fg%2F11v61j9shh";
 
-/* PACKAGE DATA
-   Real: Maintenance Detail from $100 sedan / $120 SUV (PRK's listing), Full Detail ~3 hours (customer review).
-   Everything else is a PLACEHOLDER to confirm with Parwiz. */
+/* PACKAGE DATA: only verified information.
+   Sources: PRK's business listing (maintenance package for cars in decent shape, a fuller service for cars that aren't,
+   priced by sedan vs SUV/truck, every price subject to the car's condition, extras chosen individually,
+   Maintenance from $100 / $120) and what customers describe in PRK's Google reviews.
+   Only Maintenance has a confirmed price. Ask Parwiz before adding any other price, time or inclusion. */
 const PACKS = {
   "maintenance": {
-    name: "Maintenance Detail", short: "Maintenance",
-    tagline: "For cars that are already in decent shape. A regular refresh that keeps your car looking freshly detailed, week after week.",
-    sedan: 100, suv: 120, time: "About 1.5–2 hours",
+    name: "Maintenance Detail", price: { sedan: 100, suv: 120 },
+    tagline: "For cars that are already kept in decent shape. A regular refresh, inside and out, right where your car is parked.",
+    meta: ["📍 We come to you", "🗓 Every day, 7 AM – 7 PM", "🚗 Sedan or SUV/truck pricing"],
     steps: [
-      ["Hand wash & dry", "Gentle two-bucket hand wash and a soft-towel dry, so there are no swirl marks or water spots."],
-      ["Wheels & tires", "Rims and tires scrubbed, brake dust removed and tires finished with a clean shine."],
-      ["Interior vacuum", "Seats, carpets, mats and trunk vacuumed top to bottom."],
-      ["Wipe-down", "Dash, console, door panels and cup holders wiped clean."],
-      ["Windows inside & out", "Streak-free glass so you can actually see the road."],
-      ["Final walk-around", "We check every panel with you before we leave."]
+      ["Interior & exterior", "PRK details both the inside and the outside of your car."],
+      ["At your home or work", "Fully mobile. You don't drive anywhere or wait in a lobby."],
+      ["Priced by vehicle size", "From $100 for sedans and coupes, from $120 for SUVs and trucks."],
+      ["Extras when you need them", "Pet hair removal, clay and wax and other extras are added individually."]
     ],
-    good: ["Daily drivers you want to keep looking new", "Leased cars before turn-in", "Keeping up after a Full Detail"],
-    pairs: [["Clay bar & wax", "+ $50"], ["Headlight restoration", "+ $60"], ["Engine bay", "+ $40"]],
-    quote: "2017 looks like 2027.",
+    good: ["Cars that are already in decent shape", "Keeping your car clean on a regular schedule", "Cars and motorcycles alike"],
+    pairs: ["Pet hair removal", "Clay bar & wax", "Headlight restoration"],
+    quote: "Every single time, they exceed my expectations.",
     faq: [
-      ["How often should I book this?", "Most people book a Maintenance Detail every 2 to 4 weeks to keep the car looking freshly detailed."],
-      ["My car is pretty dirty. Is this enough?", "If it's been a while, a Full Detail is the better start. After that, Maintenance keeps it there. Text us a photo and we'll tell you honestly."],
-      ["Do I need to be home?", "Not always. As long as we can get to the car and you leave it unlocked or hand us the keys, we can get it done."]
+      ["How much is it?", "From $100 for a sedan or coupe and from $120 for an SUV or truck. The final price depends on the condition of the vehicle."],
+      ["Is this the right package for my car?", "It's meant for cars that are kept in decent shape. If it's been a while, ask about the Full Detail. Text a photo and Parwiz will tell you."],
+      ["Where do you do it?", "At your home or work. PRK is mobile and comes to you, any day from 7 AM to 7 PM."]
     ]
   },
   "full-detail": {
-    name: "Full Detail", short: "Full Detail", best: true,
-    tagline: "Inside and out, every nook and cranny. Our most-booked package, for when you want your car to feel brand new again.",
-    sedan: 180, suv: 220, time: "About 3 hours",
+    name: "Full Detail", badge: "Most complete",
+    tagline: "The fuller service for cars that need more than a refresh. Inside and out, every nook and cranny, at your place.",
+    meta: ["⏱ About 3 hours", "📍 We come to you", "🗓 Every day, 7 AM – 7 PM"],
     steps: [
-      ["Everything in Maintenance", "Hand wash, wheels, tires, full vacuum, wipe-down and streak-free windows."],
-      ["Deep interior shampoo", "Seats and carpets shampooed and extracted to pull out ground-in dirt."],
-      ["Steam clean", "Vents, cup holders, seams and crevices steamed clean and sanitized."],
-      ["Plastics & trim conditioned", "Interior and exterior plastics brought back to a rich, non-greasy finish."],
-      ["Clay bar & spray wax", "Paint decontaminated until it's glass-smooth, then sealed with a glossy wax."],
-      ["Door jambs & details", "The spots most people forget: jambs, pedals, seat rails and trunk edges."]
+      ["Inside and out, one visit", "Interior and exterior done together. Customers say their cars look like they came from the dealership."],
+      ["Deep cleaning", "The every-nook-and-cranny clean customers mention again and again in their reviews."],
+      ["Plastics conditioned", "Interior and exterior plastics conditioned, as one customer described after a full detail."],
+      ["Done in about 3 hours", "One reviewer's full detail took about 3 hours, done at their place by a two-person team."]
     ],
-    good: ["Cars that haven't been detailed in a while", "Getting top dollar when you sell", "A fresh start after a road trip or move"],
-    pairs: [["Pet hair removal", "+ $30"], ["Odor removal", "+ $40"], ["Headlight restoration", "+ $60"]],
+    good: ["Cars that haven't been detailed in a long time", "Getting a car ready to sell", "Older cars you just bought"],
+    pairs: ["Pet hair removal", "Odor removal", "Headlight restoration"],
     quote: "Every nook and cranny was meticulously cleaned.",
     faq: [
-      ["How long does a Full Detail take?", "Usually about 3 hours, depending on the size and condition of the vehicle."],
-      ["Will you come to my work?", "Yes. As long as there's room to work around the car, we can detail it in a parking lot or driveway."],
-      ["What if my car is really bad?", "Text a couple of photos first. Prices depend on the condition, so we'll give you a straight quote before we start."]
+      ["How much is a Full Detail?", "It's priced by quote, because every price depends on the size and condition of the vehicle. Text a couple of photos for an exact price."],
+      ["How long does it take?", "About 3 hours, based on what customers report. It depends on the vehicle."],
+      ["Do you come to me?", "Yes. PRK is mobile and comes to your home or work, any day from 7 AM to 7 PM."]
     ]
   },
   "interior-reset": {
-    name: "Interior Reset", short: "Interior Reset",
-    tagline: "Kids, dogs, road trips, spills. We take the inside of your car back to clean, fresh and smelling like nothing at all.",
-    sedan: 150, suv: 180, time: "About 2–3 hours",
+    name: "Interior Reset",
+    tagline: "Kids, dogs, road trips, spills. A deep clean that takes the inside of your car back to fresh.",
+    meta: ["📍 We come to you", "🗓 Every day, 7 AM – 7 PM", "💬 Priced by quote"],
     steps: [
-      ["Full vacuum", "Every seat, seam, mat and the trunk, including under and between the seats."],
-      ["Seats & carpets shampooed", "Deep-cleaned and extracted so the fabric is actually clean, not just damp."],
-      ["Stain & spill treatment", "Coffee, juice, chocolate milk, even paint on the floor mats."],
-      ["Pet hair pulled out", "The stubborn hair woven into carpet, finally gone."],
-      ["Odor treatment", "Smells are removed at the source, not covered up with a strong air freshener."],
-      ["Dash, doors & glass", "Every surface wiped and conditioned, with streak-free windows to finish."]
+      ["Pet hair removal", "Customers say PRK got out dog hair they'd been fighting for months."],
+      ["Odor removal", "Lingering smells taken care of, one of the services customers mention in reviews."],
+      ["Stain removal", "From coffee spills to white paint on a floor mat, as one customer described."],
+      ["Carpet & seat deep clean", "A deep interior clean for family cars that have been through it all."]
     ],
-    good: ["Family cars with kids in car seats", "Dog owners", "Getting rid of smoke or food smells"],
-    pairs: [["Pet hair removal", "+ $30"], ["Odor removal", "+ $40"], ["Stain removal", "+ $25"]],
+    good: ["Family cars with kids and car seats", "Dog owners", "Cars with a smell that won't go away"],
+    pairs: ["Odor removal", "Stain removal", "Pet hair removal"],
     quote: "He did an absolutely outstanding job. Our cars feel new!",
     faq: [
-      ["Can you really get dog hair out?", "Yes. Several of our Google reviews are from dog owners who had tried for months to get it out themselves."],
-      ["Do you do the outside too?", "This package is interior only. Want both? The Full Detail covers inside and out."],
-      ["Is it safe for car seats and kids?", "We use cleaners that are safe for family cars and let everything dry before you buckle anyone in."]
+      ["How much is an Interior Reset?", "It's priced by quote, since it depends on the size and condition of the car. Text a few photos of the inside for an exact price."],
+      ["Can you really get dog hair out?", "Several of PRK's Google reviews are from dog owners who had tried for months to get it out themselves."],
+      ["Do you come to me?", "Yes. PRK is mobile and comes to your home or work, any day from 7 AM to 7 PM."]
     ]
   }
 };
+// Benefits shared by every package: all verified from PRK's listing and reviews
+const BENEFITS = [
+  ["📍", "We come to you", "Fully mobile, at your home or work. No drop-off, no waiting room."],
+  ["⭐", "5.0 from 82 reviews", "Every Google review PRK has is five stars."],
+  ["🗓", "Open every day", "7 AM to 7 PM, seven days a week, weekends included."],
+  ["💬", "Straight pricing", "Prices depend on your car's condition, so you get a quote before any work starts."]
+];
 
 const params = new URLSearchParams(location.search);
 const key = PACKS[params.get("p")] ? params.get("p") : "full-detail";
 const P = PACKS[key];
 let size = params.get("size") === "suv" ? "suv" : "sedan";
 const $ = id => document.getElementById(id);
-const ph = (title, note) => `<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><b>This is a placeholder</b><small>${title}${note ? " · " + note : ""}</small></div>`;
+const label = P.name.replace(/ (\S+)$/, " <em>$1</em>");
 
 document.title = `${P.name} | PRK Auto Mobile Detailing`;
-$("name").innerHTML = `${P.name.replace(/ (\S+)$/, " <em>$1</em>")}${P.best ? '<span class="badge">Most booked</span>' : ""}`;
+$("name").innerHTML = label + (P.badge ? `<span class="badge">${P.badge}</span>` : "");
 $("tagline").textContent = P.tagline;
-$("meta").innerHTML = `<span>⏱ ${P.time}</span><span>📍 We come to you</span><span>🗓 Every day, 7 AM – 7 PM</span>`;
-$("heroPh").innerHTML = ph(`${P.name} photo goes here`);
-$("gallery").innerHTML = ["Before", "After", "Close-up"].map(t => `<div class="ph rv">${ph(t + " photo", P.short)}</div>`).join("");
+$("meta").innerHTML = P.meta.map(m => `<span>${m}</span>`).join("");
+$("heroImg").src = `images/pkg-${key}.svg`; $("heroImg").alt = `${P.name} photo (placeholder)`;
+$("gallery").innerHTML = ["Before", "After", "Close-up"].map((t, i) =>
+  `<div class="frame zoom rv"><img src="images/pkg-${key}-${i + 1}.svg" alt="${P.name} ${t.toLowerCase()} photo (placeholder)" loading="lazy" style="border-radius:var(--r)"><span class="ph-tag">PLACEHOLDER</span></div>`).join("");
 $("steps").innerHTML = P.steps.map((s, i) => `<div class="stepc rv"><div class="n">${String(i + 1).padStart(2, "0")}</div><div><h4>${s[0]}</h4><p>${s[1]}</p></div></div>`).join("");
+$("benefits").innerHTML = BENEFITS.map(b => `<div class="ben rv"><div class="ic">${b[0]}</div><h4>${b[1]}</h4><p>${b[2]}</p></div>`).join("");
 $("goodFor").innerHTML = P.good.map(g => `<li>${g}</li>`).join("");
-$("pairs").innerHTML = P.pairs.map(p => `<a class="pair" href="index.html#addons"><b>${p[0]}</b><span>${p[1]}</span></a>`).join("");
+$("pairs").innerHTML = P.pairs.map(p => `<a class="pair" href="index.html#addons"><b>${p}</b><span>Ask for price</span></a>`).join("");
 $("revQuote").textContent = P.quote;
 $("faq").innerHTML = P.faq.map((f, i) => `<details class="rv"${i === 0 ? " open" : ""}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
 $("finalH").textContent = `Ready for a ${P.name}?`;
 document.querySelectorAll("[data-reviews]").forEach(a => a.href = REVIEWS);
 
 function render() {
-  $("price").textContent = P[size];
-  document.querySelectorAll(".toggle button").forEach(b => { const on = b.dataset.size === size; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  if (P.price) {
+    $("pricebox").innerHTML = `<div class="price"><small>from</small>$${P.price[size]}</div>
+      <div class="toggle" role="tablist" aria-label="Vehicle size">
+        <button data-size="sedan" role="tab">Sedan / Coupe</button><button data-size="suv" role="tab">SUV / Truck</button></div>`;
+    $("pricebox").querySelectorAll("button").forEach(b => {
+      const on = b.dataset.size === size; b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
+      b.onclick = () => { size = b.dataset.size; render(); };
+    });
+  } else {
+    $("pricebox").innerHTML = `<div class="price quote"><small>price</small>By quote</div><p class="qnote">Depends on your car's size and condition. Text a couple of photos for an exact price.</p>`;
+  }
   const body = encodeURIComponent(`Hi Parwiz! I'd like to book a ${P.name} for my ${size === "suv" ? "SUV/truck" : "car"}.`);
   ["textBook", "textBook2", "textBook3"].forEach(id => $(id).href = `sms:+16192537664?&body=${body}`);
   $("others").innerHTML = Object.entries(PACKS).filter(([k]) => k !== key).map(([k, o]) =>
-    `<a class="other rv in" href="package.html?p=${k}&size=${size}"><div><h4>${o.name}</h4><p>${o.time}</p></div><div class="go">$${o[size]} →</div></a>`).join("");
+    `<a class="other" href="package.html?p=${k}&size=${size}"><div><h4>${o.name}</h4><p>${o.tagline.split(".")[0]}.</p></div><div class="go">${o.price ? "$" + o.price[size] : "Quote"} →</div></a>`).join("");
 }
-document.querySelectorAll(".toggle button").forEach(b => b.addEventListener("click", () => { size = b.dataset.size; render(); }));
 render();
 $("yr").textContent = new Date().getFullYear();
 

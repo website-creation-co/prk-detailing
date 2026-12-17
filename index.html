@@ -71,6 +71,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
 .pack h3{font-family:var(--display);font-size:1.45rem;font-weight:700}
 .pack .for{color:var(--muted);font-size:.92rem;margin:6px 0 22px}
 .price{font-family:var(--display);font-weight:800;font-size:3rem;letter-spacing:-.03em;line-height:1}
+.price.quote{font-size:2.2rem}
 .price small{font-size:.95rem;color:var(--muted);font-weight:500;letter-spacing:0;margin-right:4px}
 .pack ul{list-style:none;margin:26px 0 30px;display:grid;gap:11px;font-size:.95rem}
 .pack li{display:flex;gap:10px;color:#c5cedb}
@@ -89,7 +90,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
 .addon .p{font-weight:600;color:var(--accent);font-size:.92rem}
 
 /* service area: interactive chips + map */
-.visit{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:36px}
 .panel h3{font-family:var(--display);font-size:1.5rem;margin-bottom:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -98,17 +99,6 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
 .chips button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:#05060a;font-weight:600;box-shadow:0 10px 28px -8px rgba(79,209,255,.7)}
 .chips button.on:before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--accent);opacity:0;animation:ring 1.6s ease-out infinite}
 @keyframes ring{0%{opacity:.7;transform:scale(.95)}100%{opacity:0;transform:scale(1.18)}}
-.areaMsg{display:flex;align-items:center;gap:10px;min-height:28px;margin-bottom:16px;font-size:.95rem;color:var(--muted)}
-.areaMsg b{color:var(--ink)}
-.areaMsg .ok{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(62,224,143,.16);color:var(--good);font-size:.8rem;flex:none}
-.mapbox{position:relative;border-radius:16px;overflow:hidden;height:300px;border:1px solid var(--line)}
-.mapbox iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.85);transition:opacity .35s}
-.mapbox.loading iframe{opacity:.25}
-.mapbox .pin{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(7,9,13,.85);backdrop-filter:blur(8px);border:1px solid rgba(79,209,255,.35);font-size:.85rem;font-weight:600;pointer-events:none}
-.mapbox .pin i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(79,209,255,.25)}
-.mapbox .scan{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,rgba(79,209,255,.35),transparent 60%);opacity:0}
-.mapbox.pulse .scan{animation:scan .9s ease-out}
-@keyframes scan{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
 .hours{list-style:none}
 .hours li{display:flex;justify-content:space-between;padding:12px 16px;border-radius:12px;font-size:.98rem}
 .hours li.today{background:var(--ink);color:#05060a;font-weight:600}
@@ -132,11 +122,87 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
   .score{font-size:5rem}
   .panel{padding:26px}
   .cta .btn{flex:1 1 100%;justify-content:center}
-  .mapbox{height:240px}
 }
 @media (prefers-reduced-motion:reduce){
   .track,.shine,.chips button.on:before{animation:none}
 }
+
+/* before & after section (drag to compare real photos) */
+.compare{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:center}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.ctabs button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:#c5cedb;font:600 .9rem var(--body);cursor:pointer;transition:transform .22s,border-color .22s,background .22s,color .22s}
+.ctabs button:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--ink)}
+.ctabs button.on{background:var(--ink);color:#05060a;border-color:var(--ink)}
+.cmp{position:relative;aspect-ratio:3/2;border-radius:24px;overflow:hidden;border:1px solid var(--line);cursor:ew-resize;user-select:none;touch-action:pan-y;--pos:50%;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.cmp .a{clip-path:inset(0 0 0 var(--pos))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 20px rgba(79,209,255,.7)}
+.cmp .knob{position:absolute;top:50%;left:var(--pos);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;color:#05060a;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .2s;outline:none}
+.cmp .knob svg{width:26px;height:26px}
+.cmp:hover .knob,.cmp.drag .knob{transform:scale(1.08)}
+.cmp .knob:focus-visible{box-shadow:0 0 0 4px var(--accent)}
+.cmp .lbl{position:absolute;top:18px;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.12em;background:rgba(7,9,13,.75);backdrop-filter:blur(6px);pointer-events:none}
+.cmp .lb{left:18px;color:#e9cf9e}
+.cmp .la{right:18px;color:var(--accent)}
+.cmp.swap img{animation:fade .45s ease}
+@keyframes fade{from{opacity:.2}to{opacity:1}}
+
+/* gallery */
+.gfilter{display:flex;flex-wrap:wrap;gap:8px}
+.gfilter button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:#c5cedb;font:600 .9rem var(--body);cursor:pointer;transition:transform .22s,border-color .22s,background .22s,color .22s}
+.gfilter button:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--ink)}
+.gfilter button.on{background:var(--ink);color:#05060a;border-color:var(--ink)}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gitem{position:relative;aspect-ratio:3/2;border-radius:18px;border:1px solid var(--line);cursor:zoom-in;padding:0;background:none;text-align:left;transition:transform .3s,border-color .3s,opacity .35s}
+.gitem:hover{transform:var(--lift);border-color:var(--accent)}
+.gitem figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(5,7,10,.9));font-size:.88rem;font-weight:600;color:var(--ink);opacity:0;translate:0 8px;transition:opacity .3s,translate .3s}
+.gitem:hover figcaption,.gitem:focus-visible figcaption{opacity:1;translate:none}
+.gitem.hide{display:none}
+
+/* lightbox */
+.lb-wrap{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(3,5,8,.88);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
+.lb-wrap.open{opacity:1;pointer-events:auto}
+.lb-wrap figure{max-width:min(1100px,100%);transform:scale(.96);transition:transform .3s}
+.lb-wrap.open figure{transform:none}
+.lb-wrap img{width:100%;max-height:78vh;object-fit:contain;border-radius:18px;border:1px solid var(--line)}
+.lb-wrap figcaption{margin-top:14px;text-align:center;color:var(--muted)}
+.lb-btn{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(17,23,32,.9);color:var(--ink);font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:transform .22s,border-color .22s}
+.lb-btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+.lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%;margin-top:-26px}.lb-next{right:20px;top:50%;margin-top:-26px}
+
+/* service area: chips + info card + live map */
+.areaGrid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:stretch}
+.areaInfo{margin-top:6px;padding:24px;border-radius:18px;background:linear-gradient(135deg,rgba(79,209,255,.1),rgba(139,123,255,.06));border:1px solid rgba(79,209,255,.28)}
+.areaInfo .k{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--good)}
+.areaInfo .k i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(62,224,143,.2)}
+.areaInfo h4{line-height:1.1;font-family:var(--display);font-size:1.9rem;font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
+.areaInfo p{color:#c5cedb;font-size:.95rem}
+.areaInfo a{display:inline-block;margin-top:14px;color:var(--accent);font-weight:600;font-size:.92rem;transition:transform .22s}
+.areaInfo a:hover{transform:translateX(3px)}
+.areaInfo.flash{animation:flash .5s ease}
+@keyframes flash{from{opacity:.3;translate:0 6px}to{opacity:1;translate:none}}
+.amap{position:relative;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(circle at 50% 40%,#122033,#090d13 70%);min-height:360px}
+.amap svg{width:100%;height:100%;display:block}
+.amap .road{fill:none;stroke:#2a3646;stroke-width:5;stroke-linecap:round}
+.amap .roadl{font:600 13px var(--body);fill:#5d6b7e}
+.amap .zone{fill:url(#zoneG);transition:cx .6s cubic-bezier(.2,.7,.2,1),cy .6s cubic-bezier(.2,.7,.2,1)}
+.amap .pt{cursor:pointer}
+.amap .pt circle.d{fill:#3a4a5e;stroke:#07090d;stroke-width:3;transition:r .3s,fill .3s}
+.amap .pt text{font:600 14px var(--body);fill:#8b97a8;transition:fill .3s}
+.amap .pt:hover circle.d{fill:var(--accent)}
+.amap .pt:hover text{fill:var(--ink)}
+.amap .pt.on circle.d{fill:var(--accent);r:11}
+.amap .pt.on text{fill:#fff;font-weight:800}
+.amap .pt .ring{fill:none;stroke:var(--accent);stroke-width:2;opacity:0}
+.amap .pt.on .ring{animation:ping 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+.amap .legend{position:absolute;left:14px;bottom:12px;font-size:.75rem;color:var(--muted)}
+.book{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.book p{color:var(--muted)}
+.book .cta{margin:18px 0 0}
+@media (max-width:980px){.compare,.areaGrid{grid-template-columns:1fr}.ggrid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.ggrid{grid-template-columns:1fr}.amap{min-height:300px}.lb-prev,.lb-next{top:auto;bottom:20px;margin:0}}
+@media (prefers-reduced-motion:reduce){.amap .pt.on .ring{animation:none}}
 </style>
 </head>
 <body id="top">
@@ -149,7 +215,8 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
     <div class="links">
       <a href="#reviews">Reviews</a>
       <a href="#packages">Packages</a>
-      <a href="#addons">Add-ons</a>
+      <a href="#results">Before &amp; after</a>
+      <a href="#gallery">Gallery</a>
       <a href="#area">Service area</a>
       <a href="tel:+16192537664" class="btn btn-main">Call now</a>
     </div>
@@ -257,7 +324,34 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
   </div>
 </section>
 
-<!-- PRICES: Maintenance Detail ($100 sedan / $120 SUV) is from PRK's own listing. The rest are PLACEHOLDERS: confirm with Parwiz -->
+<!-- BEFORE & AFTER: swap the images in /images (before-*.svg / after-*.svg) for real PRK photos -->
+<section id="results" style="padding-top:0">
+  <div class="wrap compare">
+    <div>
+      <div class="eyebrow">Before &amp; after</div>
+      <h2 class="rv">Drag to see<br>the difference.</h2>
+      <p class="sub rv">Slide across to compare the same car before and after a PRK detail.</p>
+      <div class="ctabs rv" id="ctabs">
+        <button class="on" data-k="interior">Interior</button>
+        <button data-k="exterior">Exterior</button>
+        <button data-k="headlights">Headlights</button>
+      </div>
+    </div>
+    <div class="cmp rv" id="cmp">
+      <img class="b" src="images/before-interior.svg" alt="Before: placeholder photo" draggable="false">
+      <img class="a" src="images/after-interior.svg" alt="After: placeholder photo" draggable="false">
+      <span class="lbl lb">BEFORE</span><span class="lbl la">AFTER</span>
+      <div class="bar"></div>
+      <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PACKAGES: only the Maintenance Detail price ($100 sedan / $120 SUV) is confirmed, from PRK's own listing.
+     Inclusions come from PRK's listing and what customers describe in Google reviews. Confirm details with Parwiz. -->
 <section id="packages" style="padding-top:0">
   <div class="wrap">
     <div class="head">
@@ -276,23 +370,22 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
         <p class="for">For cars that are kept in decent shape</p>
         <div class="price"><small>from</small>$<span data-sedan="100" data-suv="120">100</span></div>
         <ul>
-          <li>Hand wash &amp; dry</li>
-          <li>Wheels, tires &amp; tire shine</li>
-          <li>Interior vacuum &amp; wipe-down</li>
-          <li>Windows inside &amp; out</li>
+          <li>Interior &amp; exterior refresh</li>
+          <li>Done at your home or work</li>
+          <li>Priced by vehicle size</li>
+          <li>Add extras like pet hair or clay &amp; wax</li>
         </ul>
         <a class="btn btn-ghost" data-pack="maintenance" href="package.html?p=maintenance">See details →</a>
       </div>
       <div class="pack best rv">
-        <span class="badge">Most booked</span>
+        <span class="badge">Most complete</span>
         <h3>Full Detail</h3>
-        <p class="for">Inside and out, every nook and cranny</p>
-        <div class="price"><small>from</small>$<span data-sedan="180" data-suv="220">180</span></div>
+        <p class="for">The fuller service, inside and out</p>
+        <div class="price quote"><small>price</small>By quote</div>
         <ul>
-          <li>Everything in Maintenance</li>
-          <li>Deep interior shampoo &amp; steam</li>
-          <li>Plastics &amp; trim conditioned</li>
-          <li>Clay bar &amp; spray wax</li>
+          <li>Interior &amp; exterior, one visit</li>
+          <li>Deep clean, every nook and cranny</li>
+          <li>Plastics conditioned inside &amp; out</li>
           <li>About 3 hours, at your place</li>
         </ul>
         <a class="btn btn-main" data-pack="full-detail" href="package.html?p=full-detail">See details →</a>
@@ -300,12 +393,12 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
       <div class="pack rv">
         <h3>Interior Reset</h3>
         <p class="for">Kids, dogs, road trips, we've seen it all</p>
-        <div class="price"><small>from</small>$<span data-sedan="150" data-suv="180">150</span></div>
+        <div class="price quote"><small>price</small>By quote</div>
         <ul>
-          <li>Seats &amp; carpets shampooed</li>
-          <li>Stain &amp; spill treatment</li>
-          <li>Pet hair pulled out</li>
-          <li>Odor treatment</li>
+          <li>Pet hair removal</li>
+          <li>Odor removal</li>
+          <li>Stain removal</li>
+          <li>Carpet &amp; seat deep clean</li>
         </ul>
         <a class="btn btn-ghost" data-pack="interior-reset" href="package.html?p=interior-reset">See details →</a>
       </div>
@@ -323,49 +416,100 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
       </div>
       <p class="sub rv" style="margin:0">Add any of these to a package. We'll tell you up front if your car needs it.</p>
     </div>
-    <!-- ADD-ON PRICES ARE PLACEHOLDERS -->
+    <!-- Add-ons from PRK's listing ("extras chosen individually") and Google reviews. Prices not confirmed. -->
     <div class="addons">
-      <div class="addon rv"><div class="ic">🐾</div><h4>Pet hair removal</h4><p>Every last hair, out of the carpet and seats.</p><div class="p">+ $30</div></div>
-      <div class="addon rv"><div class="ic">💡</div><h4>Headlight restoration</h4><p>Foggy, yellow lights made clear again. Way cheaper than new ones.</p><div class="p">+ $60</div></div>
-      <div class="addon rv"><div class="ic">✨</div><h4>Clay bar &amp; wax</h4><p>Glass-smooth paint with a deep, protected shine.</p><div class="p">+ $50</div></div>
-      <div class="addon rv"><div class="ic">🌬️</div><h4>Odor removal</h4><p>Smoke, food, pets. Gone, not covered up.</p><div class="p">+ $40</div></div>
-      <div class="addon rv"><div class="ic">🧽</div><h4>Stain removal</h4><p>Coffee, juice, even paint on the floor mats.</p><div class="p">+ $25</div></div>
-      <div class="addon rv"><div class="ic">⚙️</div><h4>Engine bay</h4><p>Degreased and dressed so it looks factory-fresh.</p><div class="p">+ $40</div></div>
-      <div class="addon rv"><div class="ic">🏍️</div><h4>Motorcycles</h4><p>Bikes washed and detailed, same care as the cars.</p><div class="p">from $60</div></div>
-      <div class="addon rv"><div class="ic">⚡</div><h4>Same-day help</h4><p>Spills, emergencies, selling tomorrow? Call. We'll try to fit you in.</p><div class="p">Just call</div></div>
+      <div class="addon rv"><div class="ic">🐾</div><h4>Pet hair removal</h4><p>Every last hair, out of the carpet and seats.</p><div class="p">Ask for price</div></div>
+      <div class="addon rv"><div class="ic">💡</div><h4>Headlight restoration</h4><p>Foggy, yellow lights made clear again. Way cheaper than new ones.</p><div class="p">Ask for price</div></div>
+      <div class="addon rv"><div class="ic">✨</div><h4>Clay bar &amp; wax</h4><p>Glass-smooth paint with a deep, protected shine.</p><div class="p">Ask for price</div></div>
+      <div class="addon rv"><div class="ic">🌬️</div><h4>Odor removal</h4><p>Smoke, food, pets. Gone, not covered up.</p><div class="p">Ask for price</div></div>
+      <div class="addon rv"><div class="ic">🧽</div><h4>Stain removal</h4><p>Coffee, juice, even paint on the floor mats.</p><div class="p">Ask for price</div></div>
+      <div class="addon rv"><div class="ic">⚙️</div><h4>Engine bay</h4><p>Degreased and dressed so it looks factory-fresh.</p><div class="p">Ask for price</div></div>
+      <div class="addon rv"><div class="ic">🏍️</div><h4>Motorcycles</h4><p>Bikes washed and detailed, same care as the cars.</p><div class="p">Ask for price</div></div>
+      <div class="addon rv"><div class="ic">⚡</div><h4>Same-day help</h4><p>Spills, emergencies, selling tomorrow? Call. We'll try to fit you in.</p><div class="p">Ask for price</div></div>
     </div>
   </div>
 </section>
 
+<!-- GALLERY: every tile is a placeholder in /images (gallery-*.svg). Swap in real customer car photos.
+     "Paint correction" is not confirmed as a PRK service yet: remove that filter and its tiles if he doesn't offer it. -->
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Our work</div>
+        <h2 class="rv">The gallery.</h2>
+      </div>
+      <div class="gfilter rv" id="gfilter">
+        <button class="on" data-f="all">All</button>
+        <button data-f="interior">Interior detailing</button>
+        <button data-f="exterior">Exterior detailing</button>
+        <button data-f="full">Full details</button>
+        <button data-f="paint">Paint correction</button>
+      </div>
+    </div>
+    <div class="ggrid" id="ggrid">
+      <button class="gitem zoom rv" data-c="interior"><img src="images/gallery-interior-1.svg" alt="Interior detailing: seats (placeholder)" loading="lazy"><span class="ph-tag">PLACEHOLDER</span><figcaption>Interior detailing · seats</figcaption></button>
+      <button class="gitem zoom rv" data-c="exterior"><img src="images/gallery-exterior-1.svg" alt="Exterior detailing: paint shine (placeholder)" loading="lazy"><span class="ph-tag">PLACEHOLDER</span><figcaption>Exterior detailing · paint shine</figcaption></button>
+      <button class="gitem zoom rv" data-c="full"><img src="images/gallery-full-1.svg" alt="Full detail: SUV (placeholder)" loading="lazy"><span class="ph-tag">PLACEHOLDER</span><figcaption>Full detail · SUV</figcaption></button>
+      <button class="gitem zoom rv" data-c="paint"><img src="images/gallery-paint-1.svg" alt="Paint correction (placeholder)" loading="lazy"><span class="ph-tag">PLACEHOLDER</span><figcaption>Paint correction · before/after</figcaption></button>
+      <button class="gitem zoom rv" data-c="interior"><img src="images/gallery-interior-2.svg" alt="Interior detailing: carpets (placeholder)" loading="lazy"><span class="ph-tag">PLACEHOLDER</span><figcaption>Interior detailing · carpets</figcaption></button>
+      <button class="gitem zoom rv" data-c="exterior"><img src="images/gallery-exterior-2.svg" alt="Exterior detailing: wheels (placeholder)" loading="lazy"><span class="ph-tag">PLACEHOLDER</span><figcaption>Exterior detailing · wheels</figcaption></button>
+      <button class="gitem zoom rv" data-c="full"><img src="images/gallery-full-2.svg" alt="Full detail: sedan (placeholder)" loading="lazy"><span class="ph-tag">PLACEHOLDER</span><figcaption>Full detail · sedan</figcaption></button>
+      <button class="gitem zoom rv" data-c="interior"><img src="images/gallery-interior-3.svg" alt="Interior detailing: pet hair (placeholder)" loading="lazy"><span class="ph-tag">PLACEHOLDER</span><figcaption>Interior detailing · pet hair</figcaption></button>
+      <button class="gitem zoom rv" data-c="paint"><img src="images/gallery-paint-2.svg" alt="Paint correction close-up (placeholder)" loading="lazy"><span class="ph-tag">PLACEHOLDER</span><figcaption>Paint correction · close-up</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<div class="lb-wrap" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">←</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">→</button>
+</div>
+
+
+<!-- SERVICE AREA: neighborhoods guessed from PRK's location. Confirm the list with Parwiz. -->
 <section id="area" style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow">Where we go</div>
     <h2 class="rv" style="margin-bottom:40px">We come to you.</h2>
-    <div class="visit">
-      <div class="panel rv">
-        <h3>Service area</h3>
-        <!-- SERVICE AREA: guessed from location, confirm with Parwiz -->
-        <div class="chips" id="chips" role="group" aria-label="Pick your neighborhood">
-          <button class="on" data-q="Rancho Bernardo, San Diego, CA">Rancho Bernardo</button>
-          <button data-q="Poway, CA">Poway</button>
-          <button data-q="4S Ranch, San Diego, CA">4S Ranch</button>
-          <button data-q="Carmel Mountain, San Diego, CA">Carmel Mountain</button>
-          <button data-q="Sabre Springs, San Diego, CA">Sabre Springs</button>
-          <button data-q="Scripps Ranch, San Diego, CA">Scripps Ranch</button>
-          <button data-q="Rancho Peñasquitos, San Diego, CA">Rancho Peñasquitos</button>
-          <button data-q="Escondido, CA">Escondido</button>
+    <div class="panel rv" style="margin-bottom:20px">
+      <div class="areaGrid">
+        <div>
+          <h3>Pick your neighborhood</h3>
+          <div class="chips" id="chips" role="group" aria-label="Pick your neighborhood"></div>
+          <div class="areaInfo" id="areaInfo" aria-live="polite"></div>
         </div>
-        <div class="areaMsg" id="areaMsg"><span class="ok">✓</span><span>Yes, we come to <b>Rancho Bernardo</b>. Text your address to book.</span></div>
-        <div class="mapbox" id="mapbox">
-          <iframe id="map" title="PRK service area map" loading="lazy" src="https://www.google.com/maps?q=Rancho+Bernardo,+San+Diego,+CA&z=12&output=embed"></iframe>
-          <div class="scan"></div>
-          <div class="pin"><i></i><span id="pinName">Rancho Bernardo</span></div>
+        <div class="amap" id="amap">
+          <svg viewBox="0 0 600 520" role="img" aria-label="Map of PRK's service area">
+            <defs><radialGradient id="zoneG"><stop offset="0" stop-color="#4fd1ff" stop-opacity=".35"/><stop offset="1" stop-color="#4fd1ff" stop-opacity="0"/></radialGradient></defs>
+            <g stroke="#141c27" stroke-width="1">
+              <path d="M0 104H600M0 208H600M0 312H600M0 416H600M120 0V520M240 0V520M360 0V520M480 0V520"/>
+            </g>
+            <circle class="zone" id="zone" cx="337" cy="240" r="150"/>
+            <path class="road" d="M300 60 C318 140 345 210 337 245 C330 290 300 330 285 360 C276 400 262 440 250 500"/>
+            <path class="road" d="M75 390 C150 384 220 384 290 372"/>
+            <text class="roadl" x="318" y="120">I-15</text>
+            <text class="roadl" x="120" y="408">SR-56</text>
+            <g id="pts"></g>
+          </svg>
+          <div class="legend">Approximate map · tap a dot</div>
         </div>
       </div>
+    </div>
+    <div class="visit">
       <div class="panel rv">
         <h3>Hours</h3>
         <ul class="hours" id="hours"></ul>
-        <a class="btn btn-main" href="sms:+16192537664">Text to book</a>
+      </div>
+      <div class="panel book rv">
+        <h3>Book in a minute</h3>
+        <p>Text your address and a couple of photos of the car. Parwiz will get back to you with a price and a time.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="sms:+16192537664">Text to book</a>
+          <a class="btn btn-ghost" href="tel:+16192537664">Call (619) 253-7664</a>
+        </div>
       </div>
     </div>
   </div>
@@ -418,17 +562,71 @@ document.querySelectorAll(".pack").forEach(c => c.addEventListener("click", e =>
   if (!e.target.closest("a")) location.href = c.querySelector("[data-pack]").href;
 }));
 
-// Service area: click a neighborhood to fly the map there
-const map = document.getElementById("map"), box = document.getElementById("mapbox");
-document.querySelectorAll("#chips button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll("#chips button").forEach(x => x.classList.toggle("on", x === b));
-  const name = b.textContent;
-  document.getElementById("pinName").textContent = name;
-  document.getElementById("areaMsg").innerHTML = `<span class="ok">✓</span><span>Yes, we come to <b>${name}</b>. Text your address to book.</span>`;
-  box.classList.remove("pulse"); void box.offsetWidth; box.classList.add("pulse", "loading");
-  map.src = "https://www.google.com/maps?q=" + encodeURIComponent(b.dataset.q) + "&z=12&output=embed";
+// Service area: chips + dots on the map stay in sync
+const AREAS = [
+  {n:"Rancho Bernardo", x:337, y:240, q:"Rancho Bernardo, San Diego, CA", d:"Home base. PRK is based right here in Rancho Bernardo, so this is the quickest place to get to."},
+  {n:"Poway", x:487, y:350, q:"Poway, CA", d:"Just east of Rancho Bernardo, from Old Poway to the Poway Road corridor."},
+  {n:"4S Ranch", x:150, y:258, q:"4S Ranch, San Diego, CA", d:"Neighborhoods west of the I-15, a short drive from Rancho Bernardo."},
+  {n:"Carmel Mountain", x:262, y:332, q:"Carmel Mountain, San Diego, CA", d:"Homes around Carmel Mountain Ranch, minutes south of Rancho Bernardo."},
+  {n:"Sabre Springs", x:262, y:398, q:"Sabre Springs, San Diego, CA", d:"Right where the I-15 meets SR-56."},
+  {n:"Scripps Ranch", x:225, y:470, q:"Scripps Ranch, San Diego, CA", d:"Neighborhoods around Lake Miramar, south along the I-15."},
+  {n:"Rancho Peñasquitos", x:112, y:380, q:"Rancho Peñasquitos, San Diego, CA", d:"Along SR-56, west of the I-15."},
+  {n:"Escondido", x:300, y:66, q:"Escondido, CA", d:"North of Rancho Bernardo, just up the I-15."}
+];
+const chips = document.getElementById("chips"), pts = document.getElementById("pts"), info = document.getElementById("areaInfo"), zone = document.getElementById("zone");
+const NS = "http://www.w3.org/2000/svg";
+AREAS.forEach((a, i) => {
+  const b = document.createElement("button"); b.textContent = a.n; b.onclick = () => pick(i); chips.appendChild(b);
+  const g = document.createElementNS(NS, "g"); g.setAttribute("class", "pt"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", a.n);
+  const left = a.x > 430;
+  g.innerHTML = `<circle class="ring" cx="${a.x}" cy="${a.y}" r="11"/><circle class="d" cx="${a.x}" cy="${a.y}" r="8"/><text x="${left ? a.x - 16 : a.x + 16}" y="${a.y + 5}" text-anchor="${left ? "end" : "start"}">${a.n}</text>`;
+  g.addEventListener("click", () => pick(i));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(i); } });
+  pts.appendChild(g);
+});
+function pick(i) {
+  const a = AREAS[i];
+  [...chips.children].forEach((c, j) => c.classList.toggle("on", j === i));
+  [...pts.children].forEach((g, j) => g.classList.toggle("on", j === i));
+  zone.setAttribute("cx", a.x); zone.setAttribute("cy", a.y);
+  info.innerHTML = `<span class="k"><i></i>In our service area</span><h4>${a.n}</h4><p>${a.d} Text your address to book.</p><a href="https://www.google.com/maps/search/${encodeURIComponent(a.q)}" target="_blank" rel="noopener">Open ${a.n} in Google Maps →</a>`;
+  info.classList.remove("flash"); void info.offsetWidth; info.classList.add("flash");
+}
+pick(0);
+
+// Before & after: drag (mouse or touch), click, or arrow keys
+const cmp = document.getElementById("cmp"), knob = document.getElementById("knob");
+let pos = 50, raf = 0;
+const setPos = v => { pos = Math.max(0, Math.min(100, v)); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { cmp.style.setProperty("--pos", pos + "%"); knob.setAttribute("aria-valuenow", Math.round(pos)); }); };
+const fromEvent = e => { const r = cmp.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); };
+cmp.addEventListener("pointerdown", e => { cmp.setPointerCapture(e.pointerId); cmp.classList.add("drag"); fromEvent(e); });
+cmp.addEventListener("pointermove", e => { if (cmp.classList.contains("drag")) fromEvent(e); });
+["pointerup", "pointercancel"].forEach(t => cmp.addEventListener(t, () => cmp.classList.remove("drag")));
+knob.addEventListener("keydown", e => { if (e.key === "ArrowLeft") setPos(pos - 5); if (e.key === "ArrowRight") setPos(pos + 5); });
+document.querySelectorAll("#ctabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#ctabs button").forEach(x => x.classList.toggle("on", x === b));
+  cmp.querySelector(".b").src = `images/before-${b.dataset.k}.svg`;
+  cmp.querySelector(".a").src = `images/after-${b.dataset.k}.svg`;
+  cmp.classList.remove("swap"); void cmp.offsetWidth; cmp.classList.add("swap"); setPos(50);
 }));
-map.addEventListener("load", () => box.classList.remove("loading"));
+
+// Gallery: filter + lightbox
+const items = [...document.querySelectorAll(".gitem")];
+document.querySelectorAll("#gfilter button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#gfilter button").forEach(x => x.classList.toggle("on", x === b));
+  items.forEach(it => it.classList.toggle("hide", b.dataset.f !== "all" && it.dataset.c !== b.dataset.f));
+}));
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
+let cur = 0;
+const visible = () => items.filter(it => !it.classList.contains("hide"));
+const show = i => { const v = visible(); cur = (i + v.length) % v.length; const img = v[cur].querySelector("img"); lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = v[cur].querySelector("figcaption").textContent; };
+items.forEach(it => it.addEventListener("click", () => { show(visible().indexOf(it)); lb.classList.add("open"); document.getElementById("lbClose").focus(); }));
+const closeLb = () => lb.classList.remove("open");
+document.getElementById("lbClose").onclick = closeLb;
+document.getElementById("lbPrev").onclick = () => show(cur - 1);
+document.getElementById("lbNext").onclick = () => show(cur + 1);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
 
 // Hours: open every day 7 AM - 7 PM (San Diego time)
 const OPEN = 7, CLOSE = 19;
