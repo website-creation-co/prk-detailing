@@ -11,56 +11,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-:root{
-  --bg:#07090d; --bg2:#0d1117; --card:#111720; --line:#1e2733;
-  --ink:#eef2f7; --muted:#8b97a8; --accent:#4fd1ff; --accent2:#8b7bff; --good:#3ee08f;
-  --r:20px; --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-
-/* preview ribbon */
-.ribbon{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#05060a;font-size:.8rem;font-weight:600;text-align:center;padding:7px 12px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(7,9,13,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.05rem}
-.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#05060a;font-weight:800;font-size:.9rem;letter-spacing:.02em}
-.logo span{color:var(--muted);font-weight:500}
-.links{display:flex;gap:28px;align-items:center;font-size:.92rem;color:var(--muted)}
-.links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.97rem;transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer}
-.btn:hover{transform:translateY(-2px)}
-.btn-main{background:var(--accent);color:#04121a;box-shadow:0 10px 30px -10px rgba(79,209,255,.6)}
-.btn-main:hover{box-shadow:0 16px 40px -10px rgba(79,209,255,.8)}
-.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.btn-ghost:hover{border-color:var(--accent)}
-.links .btn{padding:10px 20px;color:#04121a}
-.links .btn:hover{color:#04121a}
-.btn svg{width:18px;height:18px}
-
 /* hero */
 .hero{position:relative;padding:80px 0 90px;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(79,209,255,.16),transparent);pointer-events:none}
 .hero:after{content:"";position:absolute;left:-200px;bottom:-300px;width:600px;height:600px;background:radial-gradient(closest-side,rgba(139,123,255,.12),transparent);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
-.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.02)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
-.dot.on{background:var(--good);box-shadow:0 0 0 4px rgba(62,224,143,.18)}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5vw,4.3rem);line-height:1;letter-spacing:-.03em;margin:22px 0 20px}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--muted);font-size:1.12rem;max-width:520px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 26px}
-.proof{display:flex;align-items:center;gap:12px;font-size:.93rem;color:var(--muted)}
-.stars{color:#ffd166;letter-spacing:2px}
+.proof{flex-wrap:wrap;row-gap:4px;display:inline-flex;align-items:center;gap:12px;font-size:.93rem;color:var(--muted);padding:8px 14px 8px 12px;margin-left:-12px;border-radius:999px;transition:transform .22s,background .22s}
 .proof b{color:var(--ink)}
+.proof u{white-space:nowrap;text-decoration:none;color:var(--accent);font-weight:600}
+.proof:hover{transform:var(--lift);background:rgba(255,255,255,.04)}
 
-/* before / after */
+/* before / after slider */
 .ba{position:relative;border-radius:28px;background:linear-gradient(180deg,#121a26,#0a0e14);border:1px solid var(--line);aspect-ratio:16/11;overflow:hidden;user-select:none;touch-action:pan-y}
 .ba .floor{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#0c1118,#06080c)}
 .ba svg{position:absolute;inset:0;width:100%;height:100%}
@@ -81,22 +48,25 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
 .track i{font-style:normal;color:var(--accent)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
-/* sections */
-section{padding:110px 0}
-.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.025em}
-.sub{color:var(--muted);font-size:1.05rem;max-width:560px;margin-top:16px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+/* reviews (moved up: the #1 thing customers should see) */
+.reviews{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center}
+.score{font-family:var(--display);font-weight:800;font-size:7rem;line-height:.9;letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#9fb3c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score + .stars{font-size:1.5rem;margin:10px 0 6px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quote{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;font-family:var(--display);font-size:1.1rem;line-height:1.35;font-weight:500}
+.quote:hover{transform:var(--lift);border-color:#2d3a4b}
+.quote .stars{display:block;font-size:.85rem;margin-bottom:12px}
+.quote span{display:block;margin-top:16px;font-family:var(--body);font-size:.82rem;color:var(--muted);font-weight:500}
+.mentions{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.mentions span{padding:7px 13px;border-radius:999px;background:rgba(79,209,255,.08);border:1px solid rgba(79,209,255,.18);font-size:.84rem;color:#c5e9f7}
+.mentions span b{color:var(--accent);margin-left:4px}
 
-/* vehicle toggle */
-.toggle{display:inline-flex;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
-.toggle button{border:0;background:none;color:var(--muted);font:600 .92rem var(--body);padding:10px 20px;border-radius:999px;cursor:pointer;transition:.2s}
-.toggle button.on{background:var(--ink);color:#05060a}
-
+/* packages */
 .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pack{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
-.pack:hover{border-color:#2d3a4b;transform:translateY(-4px)}
+.pack{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;display:flex;flex-direction:column;cursor:pointer}
+.pack:hover{border-color:#34465c;transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .pack.best{background:linear-gradient(180deg,rgba(79,209,255,.09),var(--card) 45%);border-color:rgba(79,209,255,.45)}
+.pack.best:hover{border-color:var(--accent);box-shadow:0 30px 60px -30px rgba(79,209,255,.45)}
 .pack .badge{position:absolute;top:-12px;left:30px;background:var(--accent);color:#04121a;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
 .pack h3{font-family:var(--display);font-size:1.45rem;font-weight:700}
 .pack .for{color:var(--muted);font-size:.92rem;margin:6px 0 22px}
@@ -106,47 +76,39 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3.1rem);l
 .pack li{display:flex;gap:10px;color:#c5cedb}
 .pack li:before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(79,209,255,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234fd1ff' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
 .pack .btn{margin-top:auto;justify-content:center}
+.pack:hover .btn{transform:var(--lift)}
 .note{margin-top:22px;color:var(--muted);font-size:.88rem}
 
 /* add-ons */
 .addons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.addon{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:border-color .25s}
-.addon:hover{border-color:var(--accent)}
+.addon{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.addon:hover{border-color:var(--accent);transform:var(--lift)}
 .addon .ic{font-size:1.6rem;margin-bottom:12px}
 .addon h4{font-family:var(--display);font-size:1.08rem;font-weight:700}
 .addon p{color:var(--muted);font-size:.88rem;margin:4px 0 12px}
 .addon .p{font-weight:600;color:var(--accent);font-size:.92rem}
 
-/* steps */
-.how{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-.step{padding:30px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg)}
-.step .n{font-family:var(--display);font-weight:800;font-size:3.4rem;line-height:1;background:linear-gradient(180deg,var(--accent),transparent);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3{font-family:var(--display);font-size:1.3rem;margin:14px 0 6px}
-.step p{color:var(--muted);font-size:.95rem}
-
-/* rescue stories */
-.rescues{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.rescue{border-radius:18px;padding:26px;background:linear-gradient(160deg,#151d29,#0d121a);border:1px solid var(--line);min-height:210px;display:flex;flex-direction:column}
-.rescue .e{font-size:2rem}
-.rescue h4{font-family:var(--display);font-size:1.15rem;margin:16px 0 8px;line-height:1.25}
-.rescue p{color:var(--muted);font-size:.9rem;margin-top:auto}
-
-/* reviews */
-.reviews{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:center}
-.score{font-family:var(--display);font-weight:800;font-size:7rem;line-height:.9;letter-spacing:-.04em}
-.score + .stars{font-size:1.4rem;margin:10px 0 6px}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.quote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;font-family:var(--display);font-size:1.05rem;line-height:1.35;font-weight:500}
-.quote span{display:block;margin-top:16px;font-family:var(--body);font-size:.82rem;color:var(--muted);font-weight:500}
-
-/* area + hours */
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* service area: interactive chips + map */
+.visit{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:36px}
 .panel h3{font-family:var(--display);font-size:1.5rem;margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chips span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.88rem;color:#c5cedb}
-.panel iframe{width:100%;height:230px;border:0;border-radius:14px;filter:grayscale(1) invert(.92) contrast(.85)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{position:relative;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:#c5cedb;font:500 .9rem var(--body);cursor:pointer;transition:transform .22s,border-color .22s,background .22s,color .22s,box-shadow .22s}
+.chips button:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--ink)}
+.chips button.on{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:#05060a;font-weight:600;box-shadow:0 10px 28px -8px rgba(79,209,255,.7)}
+.chips button.on:before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--accent);opacity:0;animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(.95)}100%{opacity:0;transform:scale(1.18)}}
+.areaMsg{display:flex;align-items:center;gap:10px;min-height:28px;margin-bottom:16px;font-size:.95rem;color:var(--muted)}
+.areaMsg b{color:var(--ink)}
+.areaMsg .ok{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(62,224,143,.16);color:var(--good);font-size:.8rem;flex:none}
+.mapbox{position:relative;border-radius:16px;overflow:hidden;height:300px;border:1px solid var(--line)}
+.mapbox iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.85);transition:opacity .35s}
+.mapbox.loading iframe{opacity:.25}
+.mapbox .pin{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(7,9,13,.85);backdrop-filter:blur(8px);border:1px solid rgba(79,209,255,.35);font-size:.85rem;font-weight:600;pointer-events:none}
+.mapbox .pin i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(79,209,255,.25)}
+.mapbox .scan{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,rgba(79,209,255,.35),transparent 60%);opacity:0}
+.mapbox.pulse .scan{animation:scan .9s ease-out}
+@keyframes scan{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
 .hours{list-style:none}
 .hours li{display:flex;justify-content:space-between;padding:12px 16px;border-radius:12px;font-size:.98rem}
 .hours li.today{background:var(--ink);color:#05060a;font-weight:600}
@@ -159,37 +121,21 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3.1rem);l
 .final h2{font-size:clamp(2.4rem,6vw,4.4rem)}
 .final .cta{justify-content:center}
 
-footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--muted);font-size:.88rem}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-/* mobile bar */
-.mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:8px;padding:8px;border-radius:999px;background:rgba(17,23,32,.92);backdrop-filter:blur(12px);border:1px solid var(--line)}
-.mbar a{flex:1;text-align:center;padding:14px;border-radius:999px;font-weight:600}
-.mbar a:first-child{background:var(--accent);color:#04121a}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.rv.in{opacity:1;transform:none}
-
 @media (max-width:980px){
   .hero .wrap,.reviews,.visit{grid-template-columns:1fr}
-  .packs,.steps,.quotes{grid-template-columns:1fr}
-  .addons,.rescues{grid-template-columns:1fr 1fr}
-  .links a:not(.btn){display:none}
+  .packs,.quotes{grid-template-columns:1fr}
+  .addons{grid-template-columns:1fr 1fr}
   .hero{padding:50px 0 70px}
-  section{padding:80px 0}
 }
 @media (max-width:620px){
-  .addons,.rescues{grid-template-columns:1fr}
-  .mbar{display:flex}
-  .links{display:none}
+  .addons{grid-template-columns:1fr}
   .score{font-size:5rem}
   .panel{padding:26px}
   .cta .btn{flex:1 1 100%;justify-content:center}
+  .mapbox{height:240px}
 }
 @media (prefers-reduced-motion:reduce){
-  .rv{opacity:1;transform:none;transition:none}
-  .track,.shine{animation:none}
+  .track,.shine,.chips button.on:before{animation:none}
 }
 </style>
 </head>
@@ -201,9 +147,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <a href="#top" class="logo"><b>PRK</b> Auto <span>Mobile Detailing</span></a>
     <div class="links">
+      <a href="#reviews">Reviews</a>
       <a href="#packages">Packages</a>
       <a href="#addons">Add-ons</a>
-      <a href="#reviews">Reviews</a>
       <a href="#area">Service area</a>
       <a href="tel:+16192537664" class="btn btn-main">Call now</a>
     </div>
@@ -223,7 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </a>
         <a class="btn btn-ghost" href="sms:+16192537664">Text for a quote</a>
       </div>
-      <div class="proof rv"><span class="stars">★★★★★</span><span><b>5.0</b> from <b>82</b> Google reviews</span></div>
+      <a class="proof rv" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span><span><b>5.0</b> from <b>82</b> Google reviews</span><u>Read them →</u></a>
     </div>
 
     <!-- Before / after slider: drawn in code, no photos needed -->
@@ -288,8 +234,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </div>
 
+<!-- REVIEWS: rating, count and "mentioned in" numbers are real, from PRK's Google listing (Dec 2026) -->
+<section id="reviews">
+  <div class="wrap reviews">
+    <div class="rv">
+      <div class="eyebrow">Google reviews</div>
+      <div class="score">5.0</div>
+      <div class="stars">★★★★★</div>
+      <p style="color:var(--muted)">82 reviews. Every single one is five stars.</p>
+      <a class="btn btn-ghost" style="margin-top:24px" data-reviews target="_blank" rel="noopener">Read all 82 on Google →</a>
+    </div>
+    <div>
+      <div class="quotes">
+        <a class="quote rv" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span>"2017 looks like 2027."<span>Google review</span></a>
+        <a class="quote rv" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span>"Every nook and cranny was meticulously cleaned."<span>Google review</span></a>
+        <a class="quote rv" data-reviews target="_blank" rel="noopener"><span class="stars">★★★★★</span>"Came on an hour's notice the day before I drove cross country."<span>Google review</span></a>
+      </div>
+      <div class="mentions rv" aria-label="What customers mention most">
+        <span>Attention to detail <b>14</b></span><span>Friendly staff <b>10</b></span><span>Fair pricing <b>9</b></span><span>Punctuality <b>9</b></span><span>Odor removal <b>3</b></span><span>Stain removal <b>3</b></span><span>Deep cleaning <b>3</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PRICES: Maintenance Detail ($100 sedan / $120 SUV) is from PRK's own listing. The rest are PLACEHOLDERS: confirm with Parwiz -->
-<section id="packages">
+<section id="packages" style="padding-top:0">
   <div class="wrap">
     <div class="head">
       <div>
@@ -312,7 +281,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Interior vacuum &amp; wipe-down</li>
           <li>Windows inside &amp; out</li>
         </ul>
-        <a class="btn btn-ghost" href="sms:+16192537664">Book this</a>
+        <a class="btn btn-ghost" data-pack="maintenance" href="package.html?p=maintenance">See details →</a>
       </div>
       <div class="pack best rv">
         <span class="badge">Most booked</span>
@@ -326,7 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Clay bar &amp; spray wax</li>
           <li>About 3 hours, at your place</li>
         </ul>
-        <a class="btn btn-main" href="sms:+16192537664">Book this</a>
+        <a class="btn btn-main" data-pack="full-detail" href="package.html?p=full-detail">See details →</a>
       </div>
       <div class="pack rv">
         <h3>Interior Reset</h3>
@@ -338,7 +307,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Pet hair pulled out</li>
           <li>Odor treatment</li>
         </ul>
-        <a class="btn btn-ghost" href="sms:+16192537664">Book this</a>
+        <a class="btn btn-ghost" data-pack="interior-reset" href="package.html?p=interior-reset">See details →</a>
       </div>
     </div>
     <p class="note">Every price depends on the condition of the vehicle. Text a couple of photos for an exact quote.</p>
@@ -354,6 +323,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <p class="sub rv" style="margin:0">Add any of these to a package. We'll tell you up front if your car needs it.</p>
     </div>
+    <!-- ADD-ON PRICES ARE PLACEHOLDERS -->
     <div class="addons">
       <div class="addon rv"><div class="ic">🐾</div><h4>Pet hair removal</h4><p>Every last hair, out of the carpet and seats.</p><div class="p">+ $30</div></div>
       <div class="addon rv"><div class="ic">💡</div><h4>Headlight restoration</h4><p>Foggy, yellow lights made clear again. Way cheaper than new ones.</p><div class="p">+ $60</div></div>
@@ -367,53 +337,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="how">
-  <div class="wrap">
-    <div class="eyebrow">How it works</div>
-    <h2 class="rv" style="margin-bottom:44px">Three steps. Zero driving.</h2>
-    <div class="steps">
-      <div class="step rv"><div class="n">01</div><h3>Text or call</h3><p>Send a photo of your car and tell us what it needs. You'll get a straight price, fast.</p></div>
-      <div class="step rv"><div class="n">02</div><h3>We pull up</h3><p>We come to your home or office, any day of the week, 7 AM to 7 PM.</p></div>
-      <div class="step rv"><div class="n">03</div><h3>Drive away clean</h3><p>Most full details take about 3 hours. Your car comes back looking dealership-new.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="eyebrow">Real jobs</div>
-        <h2 class="rv">No mess too big.</h2>
-      </div>
-      <p class="sub rv" style="margin:0">A few of the cars our customers told Google about.</p>
-    </div>
-    <div class="rescues">
-      <div class="rescue rv"><div class="e">🧯</div><h4>Fire extinguisher went off inside</h4><p>Moving day, Saturday morning. PRK showed up within the hour and got it all out.</p></div>
-      <div class="rescue rv"><div class="e">🪟</div><h4>Broken windshield, glass everywhere</h4><p>Every piece found. Days later, still not one shard.</p></div>
-      <div class="rescue rv"><div class="e">🐕</div><h4>Dog hair that wouldn't quit</h4><p>The owner had tried for months. Gone in one visit.</p></div>
-      <div class="rescue rv"><div class="e">🧃</div><h4>Years of grandkids &amp; chocolate milk</h4><p>A minivan that had never been detailed, back to like-new.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="reviews" style="padding-top:0">
-  <div class="wrap reviews">
-    <div class="rv">
-      <div class="eyebrow">Google reviews</div>
-      <div class="score">5.0</div>
-      <div class="stars">★★★★★</div>
-      <p style="color:var(--muted)">82 reviews. Every single one is five stars.</p>
-      <a class="btn btn-ghost" style="margin-top:24px" href="https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z" target="_blank" rel="noopener">Read them on Google →</a>
-    </div>
-    <div class="quotes">
-      <div class="quote rv">"2017 looks like 2027."<span>Google review</span></div>
-      <div class="quote rv">"Every nook and cranny was meticulously cleaned."<span>Google review</span></div>
-      <div class="quote rv">"Came on an hour's notice the day before I drove cross country."<span>Google review</span></div>
-    </div>
-  </div>
-</section>
-
 <section id="area" style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow">Where we go</div>
@@ -422,8 +345,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="panel rv">
         <h3>Service area</h3>
         <!-- SERVICE AREA: guessed from location, confirm with Parwiz -->
-        <div class="chips"><span>Rancho Bernardo</span><span>Poway</span><span>4S Ranch</span><span>Carmel Mountain</span><span>Sabre Springs</span><span>Scripps Ranch</span><span>Rancho Peñasquitos</span><span>Escondido</span></div>
-        <iframe title="PRK service area map" loading="lazy" src="https://www.google.com/maps?q=Rancho+Bernardo,+San+Diego,+CA&z=11&output=embed"></iframe>
+        <div class="chips" id="chips" role="group" aria-label="Pick your neighborhood">
+          <button class="on" data-q="Rancho Bernardo, San Diego, CA">Rancho Bernardo</button>
+          <button data-q="Poway, CA">Poway</button>
+          <button data-q="4S Ranch, San Diego, CA">4S Ranch</button>
+          <button data-q="Carmel Mountain, San Diego, CA">Carmel Mountain</button>
+          <button data-q="Sabre Springs, San Diego, CA">Sabre Springs</button>
+          <button data-q="Scripps Ranch, San Diego, CA">Scripps Ranch</button>
+          <button data-q="Rancho Peñasquitos, San Diego, CA">Rancho Peñasquitos</button>
+          <button data-q="Escondido, CA">Escondido</button>
+        </div>
+        <div class="areaMsg" id="areaMsg"><span class="ok">✓</span><span>Yes, we come to <b>Rancho Bernardo</b>. Text your address to book.</span></div>
+        <div class="mapbox" id="mapbox">
+          <iframe id="map" title="PRK service area map" loading="lazy" src="https://www.google.com/maps?q=Rancho+Bernardo,+San+Diego,+CA&z=12&output=embed"></iframe>
+          <div class="scan"></div>
+          <div class="pin"><i></i><span id="pinName">Rancho Bernardo</span></div>
+        </div>
       </div>
       <div class="panel rv">
         <h3>Hours</h3>
@@ -459,15 +396,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 
 <script>
+// Real Google reviews for PRK (opens the Reviews tab of his Maps listing)
+const REVIEWS = "https://www.google.com/maps/place/PRK+auto+mobile+detailing/@33.0265196,-117.0808719,17z/data=!4m8!3m7!1s0x80dbf7da503fb979:0x9a0575e452c4d544!8m2!3d33.0265196!4d-117.0808719!9m1!1b1!16s%2Fg%2F11v61j9shh";
+document.querySelectorAll("[data-reviews]").forEach(a => a.href = REVIEWS);
+
 // Before / after slider
 const ba = document.getElementById("ba"), range = document.getElementById("baRange");
 range.addEventListener("input", () => ba.style.setProperty("--pos", range.value + "%"));
 
-// Sedan / SUV price toggle
+// Sedan / SUV price toggle (also passed along to the package pages)
+let size = "sedan";
 document.querySelectorAll(".toggle button").forEach(b => b.addEventListener("click", () => {
+  size = b.dataset.size;
   document.querySelectorAll(".toggle button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-  document.querySelectorAll("[data-sedan]").forEach(p => p.textContent = p.dataset[b.dataset.size]);
+  document.querySelectorAll("[data-sedan]").forEach(p => p.textContent = p.dataset[size]);
+  document.querySelectorAll("[data-pack]").forEach(a => a.href = `package.html?p=${a.dataset.pack}&size=${size}`);
 }));
+
+// Whole package card is clickable, not just the button
+document.querySelectorAll(".pack").forEach(c => c.addEventListener("click", e => {
+  if (!e.target.closest("a")) location.href = c.querySelector("[data-pack]").href;
+}));
+
+// Service area: click a neighborhood to fly the map there
+const map = document.getElementById("map"), box = document.getElementById("mapbox");
+document.querySelectorAll("#chips button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#chips button").forEach(x => x.classList.toggle("on", x === b));
+  const name = b.textContent;
+  document.getElementById("pinName").textContent = name;
+  document.getElementById("areaMsg").innerHTML = `<span class="ok">✓</span><span>Yes, we come to <b>${name}</b>. Text your address to book.</span>`;
+  box.classList.remove("pulse"); void box.offsetWidth; box.classList.add("pulse", "loading");
+  map.src = "https://www.google.com/maps?q=" + encodeURIComponent(b.dataset.q) + "&z=12&output=embed";
+}));
+map.addEventListener("load", () => box.classList.remove("loading"));
 
 // Hours: open every day 7 AM - 7 PM (San Diego time)
 const OPEN = 7, CLOSE = 19;
